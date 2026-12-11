@@ -1,14 +1,28 @@
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.username }}">
-    <img
-      class="repo-img-light w-100"
-      alt="{{ include.username }}"
-      src="https://github-readme-stats.vercel.app/api/?username={{ include.username }}&theme={{ site.repo_theme_light }}&show_icons=true"
-    >
-    <img
-      class="repo-img-dark w-100"
-      alt="{{ include.username }}"
-      src="https://github-readme-stats.vercel.app/api/?username={{ include.username }}&theme={{ site.repo_theme_dark }}&show_icons=true"
-    >
+{% assign gh_user = site.data.github.users[include.username] %}
+<div class="repo p-2">
+  <a class="gh-card" href="https://github.com/{{ include.username }}" rel="noopener noreferrer" target="_blank">
+    <div class="gh-card-header">
+      {% if gh_user.avatar_url %}
+        <img class="gh-card-avatar" src="{{ gh_user.avatar_url }}" alt="{{ include.username }}" width="48" height="48" loading="lazy">
+      {% else %}
+        <i class="fa-brands fa-github gh-card-icon"></i>
+      {% endif %}
+      <div class="gh-card-heading">
+        <div class="gh-card-title">{{ gh_user.name | default: include.username | escape }}</div>
+        <div class="gh-card-subtitle">@{{ include.username }}</div>
+      </div>
+    </div>
+    {% if gh_user.bio %}
+      <p class="gh-card-desc">{{ gh_user.bio | escape }}</p>
+    {% endif %}
+    <div class="gh-card-stats">
+      {% if gh_user %}
+        <span title="Public repositories"><i class="fa-solid fa-book"></i> {{ gh_user.public_repos }} repos</span>
+        <span title="Followers"><i class="fa-solid fa-users"></i> {{ gh_user.followers }} followers</span>
+        <span title="Following"><i class="fa-solid fa-user-plus"></i> {{ gh_user.following }} following</span>
+      {% else %}
+        <span><i class="fa-brands fa-github"></i> View profile on GitHub</span>
+      {% endif %}
+    </div>
   </a>
 </div>
