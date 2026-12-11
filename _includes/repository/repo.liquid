@@ -1,21 +1,32 @@
 {% assign repo_url = include.repository | split: '/' %}
+{% assign gh_repo = site.data.github.repos[include.repository] %}
 {% if site.data.repositories.github_users contains repo_url.first %}
-  {% assign show_owner = false %}
+  {% assign repo_label = repo_url.last %}
 {% else %}
-  {% assign show_owner = true %}
+  {% assign repo_label = include.repository %}
 {% endif %}
 
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <img
-      class="repo-img-light w-100"
-      alt="{{ include.repository }}"
-      src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_light }}&show_owner={{ show_owner }}"
-    >
-    <img
-      class="repo-img-dark w-100"
-      alt="{{ include.repository }}"
-      src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_dark }}&show_owner={{ show_owner }}"
-    >
+<div class="repo p-2">
+  <a class="gh-card" href="https://github.com/{{ include.repository }}" rel="noopener noreferrer" target="_blank">
+    <div class="gh-card-header">
+      <i class="fa-solid fa-book-bookmark gh-card-icon"></i>
+      <div class="gh-card-heading">
+        <div class="gh-card-title">{{ repo_label }}</div>
+      </div>
+    </div>
+    {% if gh_repo.description %}
+      <p class="gh-card-desc">{{ gh_repo.description | escape }}</p>
+    {% endif %}
+    <div class="gh-card-stats">
+      {% if gh_repo %}
+        {% if gh_repo.language %}
+          <span><span class="gh-card-lang-dot"></span> {{ gh_repo.language }}</span>
+        {% endif %}
+        <span title="Stars"><i class="fa-regular fa-star"></i> {{ gh_repo.stargazers_count }}</span>
+        <span title="Forks"><i class="fa-solid fa-code-fork"></i> {{ gh_repo.forks_count }}</span>
+      {% else %}
+        <span><i class="fa-brands fa-github"></i> View repository on GitHub</span>
+      {% endif %}
+    </div>
   </a>
 </div>

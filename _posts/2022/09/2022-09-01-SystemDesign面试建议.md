@@ -51,7 +51,7 @@ SD 面试常见的题目就是一开始用一两句简单的话说出一个需�
 
 到了这一步，我一般把主动权让给面试官，我先确认一下他认可这个 High level design 与否，这个业务流程是不是跑得通。然后我会问他，有些细节是他想进一步讨论的，比如用什么方式去实现 HTTP 接口，数据库的选择等等。或者他有更多的业务需求想实现。到了这一步，当然要尽量选择你熟悉的技术栈。一般讨论得多的有 HTTP 的接口的实现和数据库的选择等。对于 HTTP 接口，我熟悉的方式是 Restful，而且这里也有很多可以问。常见的比如 PUT 和 PATCH 的区别，跨域是啥等等。不常见的也有说各种翻页的实现和对比等等。
 
-{% include figure.liquid loading="eager" path="assets/img/2022/09/2.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
+{% include figure.liquid loading="eager" path="assets/img/2022/09/2.webp" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 关于数据库，经常切入的点有，数据量的大小，查询的模式是否有很多 join，是否需要事务等等。最好熟悉一种 SQL 和 一种 NoSQL 数据库的使用。
 

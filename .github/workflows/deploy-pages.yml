@@ -42,6 +42,51 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Fetch GitHub repository metadata
+        # Writes _data/github/{users,repos}.json for /repositories/. Never fails the build:
+        # on any API error the entry is omitted and the page falls back to static cards.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ruby - <<'RUBY'
+          require "fileutils"
+          require "json"
+          require "net/http"
+          require "yaml"
+
+          def gh(path)
+            uri = URI("https://api.github.com/#{path}")
+            req = Net::HTTP::Get.new(uri)
+            req["Authorization"] = "Bearer #{ENV["GITHUB_TOKEN"]}" unless ENV["GITHUB_TOKEN"].to_s.empty?
+            req["Accept"] = "application/vnd.github+json"
+            req["X-GitHub-Api-Version"] = "2022-11-28"
+            res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 10) { |http| http.request(req) }
+            return JSON.parse(res.body) if res.is_a?(Net::HTTPSuccess)
+            warn "GitHub API #{path}: HTTP #{res.code}"
+            nil
+          rescue StandardError => e
+            warn "GitHub API #{path}: #{e.class}: #{e.message}"
+            nil
+          end
+
+          cfg = (YAML.safe_load(File.read("_data/repositories.yml")) rescue nil) || {}
+          users = {}
+          Array(cfg["github_users"]).each do |name|
+            u = gh("users/#{name}") or next
+            users[name] = u.slice("login", "name", "bio", "avatar_url", "html_url", "public_repos", "followers", "following")
+          end
+          repos = {}
+          Array(cfg["github_repos"]).each do |full|
+            r = gh("repos/#{full}") or next
+            repos[full] = r.slice("full_name", "name", "description", "language", "html_url", "stargazers_count", "forks_count")
+          end
+
+          FileUtils.mkdir_p("_data/github")
+          File.write("_data/github/users.json", JSON.pretty_generate(users))
+          File.write("_data/github/repos.json", JSON.pretty_generate(repos))
+          puts "Fetched #{users.size} user(s), #{repos.size} repo(s)"
+          RUBY
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

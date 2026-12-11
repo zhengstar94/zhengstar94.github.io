@@ -9,4 +9,4 @@ categories:
   - "Interview Pic"
 ---
 
-![image.png](https://raw.githubusercontent.com/zhengstar94/zhengstar94.github.io/main/_posts/2021/08/images/distributed.png)
+![image.png](/assets/img/2021/08/distributed.webp)

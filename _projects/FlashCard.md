@@ -5,7 +5,7 @@ layout: post
 title: Flashy
 date: "2024-12-17"
 description: Flash Card
-img: assets/img/2024/python/flashCard/flashy.png
+img: assets/img/2024/python/flashCard/flashy.webp
 importance: 6
 category: Python
 giscus_comments: true
