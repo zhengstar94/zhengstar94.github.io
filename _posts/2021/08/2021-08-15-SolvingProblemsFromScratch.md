@@ -21,4 +21,4 @@ This article is mainly aimed at：
 > **This article mainly covers: changing resumes, doing exercises, how to communicate in the interview, how to maintain physical and mental health.**
 
 
-![image.png](https://raw.githubusercontent.com/zhengstar94/zhengstar94.github.io/main/_posts/2021/08/images/SolvingProblemsFromScratch.png)
+![image.png](/assets/img/2021/08/SolvingProblemsFromScratch.webp)

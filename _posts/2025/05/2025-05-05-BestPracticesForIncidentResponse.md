@@ -89,4 +89,4 @@ The team should maintain a proactive attitude, learn from mistakes, and avoid re
 
 
 
-{% include figure.liquid loading="eager" path="assets/img/2025/05/FaultResponse.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+{% include figure.liquid loading="eager" path="assets/img/2025/05/FaultResponse.webp" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
