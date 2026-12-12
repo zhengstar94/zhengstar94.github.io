@@ -4,12 +4,20 @@
       {% if project.img %}
         {%
           include figure.liquid
-          loading="eager"
+          loading="lazy"
           path=project.img
           sizes = "250px"
           alt="project thumbnail"
           class="card-img-top"
         %}
+      {% else %}
+        <div class="card-img-placeholder" aria-hidden="true">
+          {% if project.category == 'Python' %}
+            <i class="fa-brands fa-python"></i>
+          {% else %}
+            <i class="fa-solid fa-diagram-project"></i>
+          {% endif %}
+        </div>
       {% endif %}
       <div class="card-body">
         <h2 class="card-title">{{ project.title }}</h2>
