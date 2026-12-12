@@ -259,7 +259,7 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// Homepage featured writing: one lead card + compact list, no dates
+// Homepage featured writing: text-first lead + compact list, no dates or boxes
 
 .featured-writing {
   margin-top: 3rem;
@@ -275,6 +275,19 @@ ul.task-list input[type="checkbox"] {
     font-weight: 600;
     line-height: 1.4;
     margin: 0;
+
+    // titles read as text; the accent only appears on hover / keyboard focus
+    a,
+    a:visited {
+      color: var(--global-text-color);
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+    }
   }
 
   .featured-summary {
@@ -285,12 +298,12 @@ ul.task-list input[type="checkbox"] {
   }
 
   .featured-lead {
-    padding: 1.25rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 0.5rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--global-divider-color);
 
     .featured-title {
-      font-size: 1.25rem;
+      font-size: 1.375rem;
     }
   }
 
@@ -303,19 +316,26 @@ ul.task-list input[type="checkbox"] {
   }
 
   .featured-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
 
     li {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--global-divider-color);
+      padding: 0;
+      border-bottom: 0;
     }
   }
 
   .featured-more {
     margin: 1.25rem 0 0;
     font-size: 0.9375rem;
+
+    a {
+      color: var(--global-theme-color);
+    }
   }
 }
 
@@ -334,12 +354,10 @@ ul.task-list input[type="checkbox"] {
   vertical-align: middle;
 }
 
-// Homepage motto: closes the hero text, right after the intro
+// Homepage motto: closes the hero text, set apart by space alone (centered on phones)
 
 .about-motto {
-  margin: 1.5rem 0 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--global-theme-color);
+  margin: 1.75rem 0 0;
   color: var(--global-text-color);
   font-size: 17px;
   font-weight: 600;
@@ -361,8 +379,9 @@ ul.task-list input[type="checkbox"] {
   }
 
   .about-motto {
-    margin: 1.25rem 0 0;
+    margin: 1.5rem 0 0;
     font-size: 16px;
+    text-align: center;
   }
 }
 
