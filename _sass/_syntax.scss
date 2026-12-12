@@ -1,0 +1,115 @@
+/*******************************************************************************
+ * Warm-paper syntax highlighting for Rouge (palette from the sd site).
+ * Replaces the stock github / native Pygments themes; follows [data-theme].
+ ******************************************************************************/
+
+:root {
+  --syntax-keyword: #7c417e;
+  --syntax-name: #285f87;
+  --syntax-string: #8a4b2f;
+  --syntax-number: #a04b35;
+  --syntax-meta: #71553d;
+  --syntax-comment: #726a60;
+  --syntax-type: #526438;
+  --syntax-punctuation: #696258;
+}
+
+html[data-theme="dark"] {
+  --syntax-keyword: #d4b1e0;
+  --syntax-name: #a4c5e4;
+  --syntax-string: #e4b38d;
+  --syntax-number: #f0ad9b;
+  --syntax-meta: #dfc197;
+  --syntax-comment: #bfb5a6;
+  --syntax-type: #c3ce9d;
+  --syntax-punctuation: #b0aba0;
+}
+
+.highlight {
+  color: var(--global-text-color);
+
+  // keywords (colour only, no bold)
+  .k,
+  .kd,
+  .kn,
+  .kr,
+  .kc {
+    color: var(--syntax-keyword);
+    font-weight: 400;
+  }
+
+  // attributes, tags, functions
+  .na,
+  .nt,
+  .nf {
+    color: var(--syntax-name);
+  }
+
+  // strings
+  .s,
+  .s1,
+  .s2,
+  .sb,
+  .sc,
+  .sd,
+  .se,
+  .sh,
+  .si,
+  .sr,
+  .ss,
+  .sx {
+    color: var(--syntax-string);
+  }
+
+  // numbers and constants
+  .m,
+  .mb,
+  .mf,
+  .mh,
+  .mi,
+  .mo,
+  .il {
+    color: var(--syntax-number);
+  }
+
+  // meta, preprocessor, decorators
+  .cp,
+  .nd,
+  .ni,
+  .nv {
+    color: var(--syntax-meta);
+  }
+
+  // comments
+  .c,
+  .c1,
+  .cm,
+  .cs,
+  .ch,
+  .cpf {
+    color: var(--syntax-comment);
+    font-style: italic;
+  }
+
+  // types and built-ins
+  .kt,
+  .nc,
+  .nb,
+  .bp,
+  .nn {
+    color: var(--syntax-type);
+  }
+
+  // punctuation and operators
+  .p,
+  .o,
+  .ow {
+    color: var(--syntax-punctuation);
+  }
+
+  // Rouge marks unparsed fragments (often CJK) as errors: show them as plain text
+  .err {
+    color: var(--global-text-color);
+    background: transparent;
+  }
+}
