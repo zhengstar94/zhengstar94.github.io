@@ -2,7 +2,7 @@
 layout: about
 title: Home
 permalink: /
-subtitle: Senior Software Engineer at Infosys · HSBC PayMe project
+subtitle:
 
 profile:
   align: right
@@ -10,6 +10,7 @@ profile:
   alt: Xingxing Zheng
   image_circular: false # crops the image to make it circular
   more_info: >
+    <p>Senior Software Engineer</p>
     <p>Guangzhou, China</p>
 
 motto:
@@ -24,9 +25,10 @@ motto:
 
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
 ---
 
-I'm a backend software engineer. Since 2022, I've developed and maintained Java backend services & RESTful APIs for HSBC's PayMe, serving 3M+ users.
+Hi, I'm Xingxing. Welcome to my small corner on the Internet.
 
-I write here about system design, databases and distributed systems.
+As a `senior cloud backend engineer`, I aim to **enhance system efficiency** and **solve complex problems**. I'm also focused on **refining technical practices** and **product quality**.
+
+I envision this blog as a platform for sparking innovation and creativity through shared knowledge and discussions.

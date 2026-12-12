@@ -220,12 +220,19 @@ ul.task-list input[type="checkbox"] {
   width: 100%;
 
   .more-info {
-    margin-bottom: 5px;
-    margin-top: 5px;
+    margin-top: 0.6rem;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
 
     p {
-      display: inline-block;
+      display: block;
       margin: 0;
+      color: var(--global-text-color-light);
+    }
+
+    p:first-child {
+      color: var(--global-text-color);
     }
   }
 }
@@ -241,6 +248,20 @@ ul.task-list input[type="checkbox"] {
 .about-hero {
   margin-top: 1.5rem;
 
+  // intro reads light: muted text, emphasis carried by ink rather than extra weight
+  .about-hero-text {
+    color: var(--global-text-color-light);
+
+    strong {
+      color: var(--global-text-color);
+      font-weight: 600;
+    }
+
+    code {
+      white-space: nowrap;
+    }
+  }
+
   .about-hero-text > p:last-of-type {
     margin-bottom: 0;
   }
@@ -255,93 +276,13 @@ ul.task-list input[type="checkbox"] {
 @media (min-width: 576px) {
   .about-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 30%;
+    grid-template-columns: minmax(0, 1fr) min(240px, 40%);
     gap: 2rem;
     align-items: start;
 
     .profile {
       max-width: none;
       margin: 0;
-    }
-  }
-}
-
-// Homepage featured writing: text-first lead + compact list, no dates or boxes
-
-.featured-writing {
-  margin-top: 3rem;
-
-  > h2 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-  }
-
-  .featured-title {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 0;
-
-    // titles read as text; the accent only appears on hover / keyboard focus
-    a,
-    a:visited {
-      color: var(--global-text-color);
-      text-underline-offset: 3px;
-    }
-
-    a:hover,
-    a:focus-visible {
-      color: var(--global-theme-color);
-      text-decoration: underline;
-    }
-  }
-
-  .featured-summary {
-    color: var(--global-text-color-light);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    margin: 0.3rem 0 0;
-  }
-
-  .featured-lead {
-    padding-bottom: 1.25rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--global-divider-color);
-
-    .featured-title {
-      font-size: 1.375rem;
-    }
-  }
-
-  .featured-metric {
-    color: var(--global-text-color);
-    font-size: 0.875rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    margin: 0.4rem 0 0;
-  }
-
-  .featured-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    li {
-      padding: 0;
-      border-bottom: 0;
-    }
-  }
-
-  .featured-more {
-    margin: 1.25rem 0 0;
-    font-size: 0.9375rem;
-
-    a {
-      color: var(--global-theme-color);
     }
   }
 }
@@ -381,13 +322,117 @@ ul.task-list input[type="checkbox"] {
 }
 
 @media (max-width: 575.98px) {
-  .featured-writing {
-    margin-top: 2.5rem;
-  }
-
   .about-motto {
     margin: 1.5rem 0 0;
     font-size: 16px;
+  }
+}
+
+// One-line post rows (homepage latest posts and the blog list)
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  a {
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+}
+
+.latest-posts {
+  margin-top: 2rem;
+}
+
+.post-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  min-height: 32px;
+  padding: 0.25rem 0;
+  color: var(--global-text-color);
+  transition:
+    opacity 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.post-row-date,
+.post-row-time {
+  color: var(--global-text-color-light);
+  font-family: $font-family-mono;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-row-title {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+// scanning aid: while one row is hovered or focused, the others fade back
+.post-rows:hover .post-row,
+.post-rows:focus-within .post-row {
+  opacity: 0.55;
+}
+
+.post-rows .post-row:hover,
+.post-rows .post-row:focus-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-row {
+    transition: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date time"
+      "title title";
+    row-gap: 0.1rem;
+    padding: 0.5rem 0;
+  }
+
+  .post-row-date {
+    grid-area: date;
+  }
+
+  .post-row-time {
+    grid-area: time;
+  }
+
+  .post-row-title {
+    grid-area: title;
   }
 }
 
@@ -797,85 +842,6 @@ ul.task-list input[type="checkbox"] {
       padding: 0 0.3rem;
     }
   }
-}
-
-// Social (bottom)
-
-.social {
-  text-align: center;
-
-  .contact-icons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    font-size: 1.75rem;
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-
-      i::before {
-        color: var(--global-text-color);
-        transition: color 0.2s ease-in-out;
-      }
-
-      &:hover {
-        i::before {
-          color: var(--global-theme-color);
-        }
-      }
-    }
-  }
-
-  // Email copy + CV text line under the icons
-  .contact-line {
-    margin: 0.25rem 0 0;
-    color: var(--global-text-color-light);
-    font-size: 0.875rem;
-
-    a {
-      color: var(--global-text-color-light);
-
-      &:hover {
-        color: var(--global-theme-color);
-      }
-    }
-
-    .copy-email {
-      display: none;
-    }
-
-    .email-fallback {
-      display: inline;
-    }
-  }
-}
-
-.text-btn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-
-  &:hover,
-  &:focus-visible {
-    color: var(--global-theme-color);
-    text-decoration: underline;
-  }
-}
-
-.can-copy .contact-line .copy-email {
-  display: inline-block;
-}
-
-.can-copy .contact-line .email-fallback {
-  display: none;
 }
 
 .wechat-modal {
