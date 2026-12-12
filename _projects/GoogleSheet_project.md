@@ -1,10 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Sheet
+title: Workout Tracker
 date: "2024-12-13"
-description: Google Sheet
+description: Turns plain-language exercise notes into data with the Nutritionix API and logs each workout to a Google Sheet via Sheety.
+topics: [requests, REST API, Google Sheets]
 importance: 11
 category: Python
 giscus_comments: true

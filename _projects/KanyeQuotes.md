@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
 title: Kanye Quotes
 date: "2024-12-18"
-description: Kanye Quotes
-img: assets/img/2024/python/kanye/kanyeQuote.webp
+description: A small Tkinter window that fetches a random quote from the kanye.rest API on each click.
+topics: [Tkinter, requests]
 importance: 8
 category: Python
 giscus_comments: true

@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
 title: Quizzler
 date: "2024-12-18"
-description: Quiz
-img: assets/img/2024/python/quizzler/quizzler.webp
+description: A true/false quiz with a Tkinter interface that pulls its questions from the Open Trivia DB API.
+topics: [Tkinter, requests, OOP]
 importance: 9
 category: Python
 giscus_comments: true

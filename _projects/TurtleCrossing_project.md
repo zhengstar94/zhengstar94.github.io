@@ -1,10 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Turtle Crossing Game
+title: Turtle Crossing
 date: "2024-12-13"
-description: Turtle Crossing Game
+description: "A Frogger-style Turtle game: dodge randomly spawned cars that speed up at every level."
+topics: [Turtle, OOP]
 importance: 3
 category: Python
 giscus_comments: true

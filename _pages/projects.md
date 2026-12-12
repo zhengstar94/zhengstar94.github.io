@@ -1,10 +1,9 @@
 ---
 layout: default
-title: Projects
+title: System Design
 permalink: /projects/
-description: System design case studies and Python learning exercises
-nav: true
-nav_order: 3
+description: Design write-ups for common large-scale systems
+nav: false
 ---
 
 <div class="post projects">
@@ -21,21 +20,5 @@ nav_order: 3
       {% endfor %}
     </div>
 
-    {% assign python_projects = site.projects | where: "category", "Python" | sort: "importance" %}
-    {% if python_projects.size > 0 %}
-      <details class="project-exercises">
-        <summary>Python learning exercises ({{ python_projects.size }})</summary>
-        <ul>
-          {% for project in python_projects %}
-            <li>
-              <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
-              {%- if project.description and project.description != project.title %}
-                <span class="project-exercise-desc"> · {{ project.description }}</span>
-              {%- endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      </details>
-    {% endif %}
   </article>
 </div>

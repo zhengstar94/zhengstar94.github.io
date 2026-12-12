@@ -28,27 +28,16 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="container {% if page.layout == 'about' %}mt-4{% else %}mt-5{% endif %}" role="main">
       {% if page.toc and page.toc.sidebar %}
-        {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <!-- main content area -->
-            <div class="col-md-9">{{ content }}</div>
-            <!-- sidebar, hidden on small screens (posts get a collapsible mobile TOC instead) -->
-            <div class="col-md-3 d-none d-md-block">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-          </div>
-        {% else %}
-          <div class="row">
-            <!-- sidebar, hidden on small screens (posts get a collapsible mobile TOC instead) -->
-            <div class="col-md-3 d-none d-md-block">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-md-9">{{ content }}</div>
-          </div>
-        {% endif %}
+        <!-- The text column keeps the site-wide width; on wide screens (>=1200px) the TOC sits in the
+             gutter beside it, below that the post shows its collapsible mobile TOC instead -->
+        <div class="toc-layout">
+          <div class="toc-main">{{ content }}</div>
+          <aside class="toc-aside toc-aside-{% if page.toc.sidebar == 'right' %}right{% else %}left{% endif %} d-none d-xl-block">
+            <nav id="toc-sidebar" class="sticky-top"></nav>
+          </aside>
+        </div>
       {% else %}
         {{ content }}
       {% endif %}
@@ -80,7 +69,6 @@
     {% include scripts/jekyll_tabs.liquid %}
     {% include scripts/back_to_top.liquid %}
     {% include scripts/search.liquid %}
-    <script src="{{ '/assets/js/shortcut-key.js' | relative_url }}"></script>
     <script type="speculationrules">
       {
         "prefetch": [

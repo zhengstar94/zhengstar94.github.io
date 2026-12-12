@@ -40,7 +40,7 @@ layout: default
               {% assign profile_image_class = 'img-fluid rounded' %}
             {% endif %}
             {%
-              include figure.liquid loading="eager" fetchpriority="high" path=profile_image_path class=profile_image_class sizes="(min-width: 576px) 270px, 60vw" alt=profile_image_alt
+              include figure.liquid loading="eager" fetchpriority="high" path=profile_image_path class=profile_image_class sizes="(min-width: 576px) 240px, 60vw" alt=profile_image_alt
               cache_bust=true
             %}
           {% endif %}
@@ -51,31 +51,16 @@ layout: default
       {% endif %}
     </div>
 
-    <!-- Featured writing -->
-    {% include featured_posts.liquid %}
-
     <!-- Latest posts -->
     {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid skip_email=true %}</div>
-
-        <!-- Email copy + CV: the plain mailto address shows when the Clipboard API is unavailable -->
-        <p class="contact-line">
-          <a class="email-fallback" href="mailto:{{ site.email }}">{{ site.email }}</a>
-          <button type="button" class="copy-email text-btn" data-copy-email="{{ site.email }}" aria-label="Copy email address" title="{{ site.email }}">Copy email</button>
-          <span aria-hidden="true"> · </span>
-          <a href="{{ '/cv/' | relative_url }}">CV</a>
-          <span class="sr-only" aria-live="polite" data-copy-status></span>
-        </p>
-      </div>
+      <section class="latest-posts" aria-labelledby="latest-posts-title">
+        <div class="section-head">
+          <h2 id="latest-posts-title">Latest Posts</h2>
+          <a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+        </div>
+        {% assign latest = site.posts | slice: 0, site.latest_posts.limit %}
+        {% include latest_posts.liquid posts=latest %}
+      </section>
     {% endif %}
   </article>
 </div>

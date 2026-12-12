@@ -123,9 +123,9 @@ let addMermaidZoom = (records, observer) => {
 
 let setMermaidTheme = (theme) => {
   if (theme == "light") {
-    // light theme name in mermaid is 'default'
+    // 'neutral' sits better on the warm paper background than mermaid's lavender 'default'
     // https://mermaid.js.org/config/theming.html#available-themes
-    theme = "default";
+    theme = "neutral";
   }
 
   /* Re-render the SVG, based on https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/_includes/mermaid.html */

@@ -6,8 +6,14 @@ nav_order: 8
 dropdown: true
 sitemap: false
 children:
-  - title: by year
+  - title: By Year
     permalink: /archive_by_year/
-  - title: by category
+  - title: By Category
     permalink: /archive_by_tag/
+  - title: System Design
+    permalink: /projects/
+    category: SystemDesign
+  - title: Python
+    permalink: /python/
+    category: Python
 ---

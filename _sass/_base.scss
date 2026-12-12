@@ -20,7 +20,14 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
+  font-weight: 400;
+}
+
+// Large page titles stay light; body text keeps 400 so CJK glyphs do not turn faint
+.post-header .post-title,
+.header-bar h1 {
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
 
 strong,
@@ -213,12 +220,19 @@ ul.task-list input[type="checkbox"] {
   width: 100%;
 
   .more-info {
-    margin-bottom: 5px;
-    margin-top: 5px;
+    margin-top: 0.6rem;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
 
     p {
-      display: inline-block;
+      display: block;
       margin: 0;
+      color: var(--global-text-color-light);
+    }
+
+    p:first-child {
+      color: var(--global-text-color);
     }
   }
 }
@@ -234,6 +248,20 @@ ul.task-list input[type="checkbox"] {
 .about-hero {
   margin-top: 1.5rem;
 
+  // intro reads light: muted text, emphasis carried by ink rather than extra weight
+  .about-hero-text {
+    color: var(--global-text-color-light);
+
+    strong {
+      color: var(--global-text-color);
+      font-weight: 600;
+    }
+
+    code {
+      white-space: nowrap;
+    }
+  }
+
   .about-hero-text > p:last-of-type {
     margin-bottom: 0;
   }
@@ -248,93 +276,13 @@ ul.task-list input[type="checkbox"] {
 @media (min-width: 576px) {
   .about-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 30%;
+    grid-template-columns: minmax(0, 1fr) min(240px, 40%);
     gap: 2rem;
     align-items: start;
 
     .profile {
       max-width: none;
       margin: 0;
-    }
-  }
-}
-
-// Homepage featured writing: text-first lead + compact list, no dates or boxes
-
-.featured-writing {
-  margin-top: 3rem;
-
-  > h2 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-  }
-
-  .featured-title {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 0;
-
-    // titles read as text; the accent only appears on hover / keyboard focus
-    a,
-    a:visited {
-      color: var(--global-text-color);
-      text-underline-offset: 3px;
-    }
-
-    a:hover,
-    a:focus-visible {
-      color: var(--global-theme-color);
-      text-decoration: underline;
-    }
-  }
-
-  .featured-summary {
-    color: var(--global-text-color-light);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    margin: 0.3rem 0 0;
-  }
-
-  .featured-lead {
-    padding-bottom: 1.25rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--global-divider-color);
-
-    .featured-title {
-      font-size: 1.375rem;
-    }
-  }
-
-  .featured-metric {
-    color: var(--global-text-color);
-    font-size: 0.875rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    margin: 0.4rem 0 0;
-  }
-
-  .featured-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    li {
-      padding: 0;
-      border-bottom: 0;
-    }
-  }
-
-  .featured-more {
-    margin: 1.25rem 0 0;
-    font-size: 0.9375rem;
-
-    a {
-      color: var(--global-theme-color);
     }
   }
 }
@@ -374,13 +322,281 @@ ul.task-list input[type="checkbox"] {
 }
 
 @media (max-width: 575.98px) {
-  .featured-writing {
-    margin-top: 2.5rem;
-  }
-
   .about-motto {
     margin: 1.5rem 0 0;
     font-size: 16px;
+  }
+}
+
+// One-line post rows (homepage latest posts and the blog list)
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  a {
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+}
+
+.latest-posts {
+  margin-top: 2rem;
+}
+
+.blog-rows {
+  margin: 1.25rem 0 2rem;
+}
+
+.post-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  min-height: 32px;
+  padding: 0.25rem 0;
+  color: var(--global-text-color);
+  transition:
+    opacity 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.post-row-date,
+.post-row-time {
+  color: var(--global-text-color-light);
+  font-family: $font-family-mono;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-row-title {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+// scanning aid: while one row is hovered or focused, the others fade back
+.post-rows:hover .post-row,
+.post-rows:focus-within .post-row {
+  opacity: 0.55;
+}
+
+.post-rows .post-row:hover,
+.post-rows .post-row:focus-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-row {
+    transition: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date time"
+      "title title";
+    row-gap: 0.1rem;
+    padding: 0.5rem 0;
+  }
+
+  .post-row-date {
+    grid-area: date;
+  }
+
+  .post-row-time {
+    grid-area: time;
+  }
+
+  .post-row-title {
+    grid-area: title;
+  }
+}
+
+// About page: single reading column with a three-column work timeline
+
+.about-page {
+  .prose > h2 {
+    font-size: 1.25rem;
+    margin: 2.25rem 0 1rem;
+  }
+
+  .about-meta {
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+  }
+
+  .about-education {
+    margin-bottom: 0.5rem;
+  }
+
+  .about-certs {
+    font-size: 0.9375rem;
+  }
+
+  .about-contact {
+    list-style: none;
+    padding: 0;
+
+    li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.2rem 0;
+    }
+
+    .about-meta {
+      flex: 0 0 4.5rem;
+    }
+  }
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-areas: "date rail body";
+  grid-template-columns: 9rem 1.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+
+.timeline-date {
+  grid-area: date;
+  padding-top: 0.2rem;
+  color: var(--global-text-color-light);
+  font-family: $font-family-mono;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timeline-rail {
+  position: relative;
+  grid-area: rail;
+
+  // the line runs between dots: it starts at the first dot and stops at the last one
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--global-divider-color);
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-item:first-child .timeline-rail::before {
+  top: 0.55rem;
+}
+
+.timeline-item:last-child .timeline-rail::before {
+  bottom: auto;
+  height: 0.55rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--global-text-color-light);
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  transform: translate(-50%, -50%);
+}
+
+// current role: solid accent dot with a thin outer ring (an outline, not a shadow)
+.timeline-item.is-current .timeline-dot {
+  border-color: var(--global-theme-color);
+  background: var(--global-theme-color);
+  outline: 1px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.timeline-body {
+  grid-area: body;
+  padding-bottom: 1.75rem;
+}
+
+.timeline-title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+
+  .timeline-sep {
+    color: var(--global-text-color-light);
+  }
+}
+
+.timeline-summary {
+  margin: 0.25rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+
+  li {
+    padding: 0.05rem 0.5rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    color: var(--global-text-color-light);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .timeline-item {
+    grid-template-areas:
+      "rail date"
+      "rail body";
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+  }
+
+  .timeline-rail {
+    grid-row: 1 / span 2;
   }
 }
 
@@ -402,8 +618,10 @@ ul.task-list input[type="checkbox"] {
 
 .navbar {
   min-height: 57px;
+  padding-right: 0;
+  padding-left: 0;
   box-shadow: none;
-  border-bottom: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid transparent;
   background-color: var(--global-navbar-bg-color);
   -webkit-backdrop-filter: saturate(180%) blur(8px);
   backdrop-filter: saturate(180%) blur(8px);
@@ -478,21 +696,32 @@ ul.task-list input[type="checkbox"] {
 
     &:hover,
     &:focus {
-      background-color: var(--global-code-bg-color);
+      background-color: transparent;
       color: var(--global-text-color);
     }
   }
 
   .navbar-nav .nav-item.show > .nav-link {
-    background-color: var(--global-code-bg-color);
+    background-color: transparent;
     color: var(--global-text-color);
   }
 
+  // current page: plain accent text, no box
   .navbar-nav .nav-item.active > .nav-link {
-    border-color: var(--global-divider-color);
+    border-color: transparent;
     background-color: transparent;
     color: var(--global-theme-color);
     font-weight: 500;
+  }
+
+  .brand-short {
+    display: none;
+  }
+
+  // navbar-expand drops the container padding; keep the brand aligned with the text column
+  > .container {
+    padding-right: 15px;
+    padding-left: 15px;
   }
 
   .navbar-brand.social {
@@ -512,46 +741,6 @@ ul.task-list input[type="checkbox"] {
         }
       }
     }
-  }
-}
-
-.navbar-toggler {
-  .icon-bar {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background-color: var(--global-text-color);
-    border-radius: 1px;
-    margin-bottom: 4px;
-    transition: all 0.2s;
-  }
-
-  .top-bar {
-    transform: rotate(45deg);
-    transform-origin: 10% 10%;
-  }
-
-  .middle-bar {
-    opacity: 0;
-  }
-
-  .bottom-bar {
-    transform: rotate(-45deg);
-    transform-origin: 10% 90%;
-  }
-}
-
-.navbar-toggler.collapsed {
-  .top-bar {
-    transform: rotate(0);
-  }
-
-  .middle-bar {
-    opacity: 1;
-  }
-
-  .bottom-bar {
-    transform: rotate(0);
   }
 }
 
@@ -576,66 +765,40 @@ ul.task-list input[type="checkbox"] {
   transform: rotate(180deg);
 }
 
-// Right-hand utility cluster: search pill + theme toggle
-.nav-utility {
+// Right-hand cluster: thin divider, social icons, theme toggle
+.nav-utility,
+.nav-icon {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
 }
 
-.search-pill,
+.nav-divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 0.5rem;
+  background-color: var(--global-divider-color);
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
   height: 32px;
-  border: 1px solid transparent;
+  padding: 0;
+  border: 0;
   border-radius: 7px;
   background-color: transparent;
   color: var(--global-text-color-light);
   cursor: pointer;
-  transition:
-    color 0.15s ease-in-out,
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out;
+  font-size: 1rem;
+  transition: color 0.15s ease-in-out;
 
   &:hover,
   &:focus-visible {
     color: var(--global-text-color);
-    background-color: var(--global-code-bg-color);
+    text-decoration: none;
   }
-}
-
-.search-pill {
-  gap: 0.5rem;
-  padding: 0 0.4rem 0 0.6rem;
-  border-color: var(--global-divider-color);
-  background-color: var(--global-code-bg-color);
-  font-size: 0.8125rem;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--global-text-color-light);
-  }
-}
-
-.icon-btn {
-  width: 32px;
-  padding: 0;
-  margin-left: 0.25rem;
-}
-
-.search-kbd {
-  display: inline-block;
-  padding: 0.05rem 0.35rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 0.25rem;
-  background: var(--global-bg-color);
-  box-shadow: none;
-  color: var(--global-text-color-light);
-  font-family: inherit;
-  font-size: 0.6875rem;
-  line-height: 1.4;
 }
 
 @media (min-width: 768px) {
@@ -643,135 +806,46 @@ ul.task-list input[type="checkbox"] {
     align-items: center;
     gap: 0.125rem;
   }
-
-  .nav-utility-start {
-    margin-left: 0.75rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--global-divider-color);
-  }
 }
 
-// Tablet widths: tighten the bar so brand, links and utilities stay on one line
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .navbar.navbar-light .navbar-nav .nav-item .nav-link {
-    padding: 0 0.4rem;
-  }
-
-  .search-kbd {
-    display: none;
-  }
-
-  .search-pill {
-    padding: 0 0.5rem;
-  }
-
-  .nav-utility-start {
-    margin-left: 0.5rem;
-    padding-left: 0.5rem;
-  }
-}
-
+// Phones: no hamburger, one row of short links and the theme toggle with 40px tap targets
 @media (max-width: 767.98px) {
-  .navbar.navbar-light .navbar-nav .nav-item {
-    padding: 0.125rem 0;
-  }
-
-  .nav-utility-start {
-    margin-top: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--global-divider-color);
-  }
-
-  .nav-utility {
-    padding: 0.25rem 0;
-  }
-}
-
-// Touch devices: no keyboard shortcut hint, the search icon is enough
-@media (hover: none) {
-  .search-kbd {
-    display: none;
-  }
-}
-
-
-// Social (bottom)
-
-.social {
-  text-align: center;
-
-  .contact-icons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    font-size: 1.75rem;
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-
-      i::before {
-        color: var(--global-text-color);
-        transition: color 0.2s ease-in-out;
-      }
-
-      &:hover {
-        i::before {
-          color: var(--global-theme-color);
-        }
-      }
-    }
-  }
-
-  // Email copy + CV text line under the icons
-  .contact-line {
-    margin: 0.25rem 0 0;
-    color: var(--global-text-color-light);
-    font-size: 0.875rem;
-
-    a {
-      color: var(--global-text-color-light);
-
-      &:hover {
-        color: var(--global-theme-color);
-      }
-    }
-
-    .copy-email {
+  .navbar.navbar-light {
+    .brand-full {
       display: none;
     }
 
-    .email-fallback {
+    .brand-short {
       display: inline;
     }
+
+    .navbar-nav {
+      align-items: center;
+    }
+
+    .navbar-nav .nav-item .nav-link {
+      height: 40px;
+      padding: 0 0.4rem;
+    }
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
   }
 }
 
-.text-btn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+@media (max-width: 379.98px) {
+  .navbar.navbar-light {
+    .navbar-brand {
+      margin-right: 0.5rem;
+      font-size: 1.05rem;
+    }
 
-  &:hover,
-  &:focus-visible {
-    color: var(--global-theme-color);
-    text-decoration: underline;
+    .navbar-nav .nav-item .nav-link {
+      padding: 0 0.3rem;
+    }
   }
-}
-
-.can-copy .contact-line .copy-email {
-  display: inline-block;
-}
-
-.can-copy .contact-line .email-fallback {
-  display: none;
 }
 
 .wechat-modal {
@@ -1073,7 +1147,7 @@ button.chip {
   .archive-group-title {
     border-bottom: 1px solid var(--global-divider-color);
     font-size: 1.35rem;
-    font-weight: 600;
+    font-weight: 500;
     margin-bottom: 0.75rem;
     padding-bottom: 0.4rem;
 
@@ -1098,6 +1172,16 @@ button.chip {
       align-items: baseline;
       gap: 1rem;
       padding: 0.3rem 0;
+    }
+
+    // titles in ink like the blog rows; the accent only on hover / focus
+    .post-link {
+      color: var(--global-text-color);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--global-theme-color);
+      }
     }
 
     time {
@@ -1224,7 +1308,7 @@ button.chip {
 
   // Text-first case-study cards: the whole card is one link
   .project-card {
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--global-divider-color);
     border-radius: 0.5rem;
     color: var(--global-text-color);
     transition: border-color 0.15s ease-in-out;
@@ -1259,31 +1343,6 @@ button.chip {
       color: var(--global-text-color-light);
       font-size: 0.75rem;
       line-height: 1.5;
-    }
-  }
-
-  .project-exercises {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--global-divider-color);
-
-    summary {
-      color: var(--global-text-color);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    ul {
-      margin: 0.75rem 0 0;
-    }
-
-    li + li {
-      margin-top: 0.25rem;
-    }
-
-    .project-exercise-desc {
-      color: var(--global-text-color-light);
-      font-size: 0.875rem;
     }
   }
 
@@ -1527,7 +1586,7 @@ samp {
 
 code {
   color: var(--global-code-text-color);
-  background-color: var(--global-code-bg-color);
+  background-color: var(--global-soft-bg);
   border: 1px solid var(--global-divider-color);
   border-radius: 3px;
   padding: 0.15em 0.3em;
@@ -1535,7 +1594,42 @@ code {
 
 pre code,
 .highlight code {
+  background-color: transparent;
   border: 0;
+}
+
+// Rouge comments: the stock grey fails contrast on the paper code background
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cs {
+  color: var(--global-text-color-light);
+}
+
+// Washi style: no drop shadows anywhere, layers come from 1px lines and space
+.card,
+.btn,
+.dropdown-menu,
+.hoverable,
+.hoverable:hover,
+.navbar,
+[class*="z-depth-"],
+#back-to-top {
+  box-shadow: none !important;
+}
+
+// Inline links in long-form text: colour alone is too close to the ink, so add a soft underline
+#markdown-content a:not([class]),
+.prose a:not([class]) {
+  border-bottom: 1px solid var(--global-divider-color);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-bottom-color: var(--global-theme-color);
+    text-decoration: none;
+  }
 }
 
 // Transitioning Themes
@@ -1601,7 +1695,7 @@ html.transition *:after {
   h2,
   h3,
   h4 {
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.35;
   }
 
@@ -1871,8 +1965,29 @@ nav[data-toggle="toc"] {
 }
 
 #toc-sidebar {
+  top: 5rem;
   max-height: calc(100vh - 6rem);
   overflow-y: auto;
+}
+
+// Sidebar TOC lives outside the 780px text column, in the page gutter
+.toc-layout {
+  position: relative;
+}
+
+.toc-aside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 180px;
+
+  &.toc-aside-left {
+    right: calc(100% + 1.5rem);
+  }
+
+  &.toc-aside-right {
+    left: calc(100% + 1.5rem);
+  }
 }
 
 /* Collapsible TOC for small screens (populated from #toc-sidebar in common.js) */

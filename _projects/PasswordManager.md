@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Password
+title: Password Manager
 date: "2024-12-17"
-description: Password Manager
-img: assets/img/2024/python/password/password.webp
+description: Tkinter app that generates random passwords, copies them with pyperclip, and saves or searches entries in a JSON file.
+topics: [Tkinter, JSON, pyperclip]
 importance: 5
 category: Python
 giscus_comments: true

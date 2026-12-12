@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Flashy
+title: Flash Cards
 date: "2024-12-17"
-description: Flash Card
-img: assets/img/2024/python/flashCard/flashy.webp
+description: Tkinter flash cards that flip after three seconds and drop known words from a pandas-backed CSV.
+topics: [Tkinter, pandas, CSV]
 importance: 6
 category: Python
 giscus_comments: true

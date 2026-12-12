@@ -1,0 +1,16 @@
+{%- comment -%}
+  Reading time for a post: code blocks are dropped, then CJK characters (~400/min) and
+  other words (~220/min) are counted separately. Usage: include read_time.liquid content=post.content
+{%- endcomment -%}
+{%- assign rt_parts = include.content | split: '<pre' -%}
+{%- capture rt_text -%}
+  {%- for rt_part in rt_parts -%}
+    {%- if forloop.first -%}{{ rt_part }}{%- else -%}{{ rt_part | append: ' ' | split: '</pre>' | last }}{%- endif %} {% endfor -%}
+{%- endcapture -%}
+{%- assign rt_text = rt_text | strip_html -%}
+{%- assign rt_words = rt_text | number_of_words -%}
+{%- assign rt_cjk_mode = rt_text | number_of_words: 'cjk' -%}
+{%- assign rt_cjk = rt_cjk_mode | minus: rt_words | at_least: 0 -%}
+{%- assign rt_minutes = rt_cjk | divided_by: 400.0 | plus: 0 -%}
+{%- assign rt_minutes = rt_words | divided_by: 220.0 | plus: rt_minutes | ceil | at_least: 1 -%}
+{{- rt_minutes }} min

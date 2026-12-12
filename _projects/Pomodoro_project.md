@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Pomodoro
+title: Pomodoro Timer
 date: "2024-12-16"
-description: Pomodoro Timer
-img: assets/img/2024/python/tomato/clock.webp
+description: A Tkinter countdown that cycles 25-minute work sessions with 5-minute and 20-minute breaks.
+topics: [Tkinter]
 importance: 4
 category: Python
 giscus_comments: true
