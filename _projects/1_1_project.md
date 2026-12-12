@@ -4,8 +4,8 @@ toc:
 layout: post
 title: Rate Limiter
 date: "2025-06-30"
-description: How to design a Rate Limiter
-img: assets/img/2025/06/rate_limiter_2.png
+description: A distributed rate limiter on Redis, with Lua-atomic sliding-window and token-bucket counters and configurable rules.
+topics: [Redis, Lua, Rate Limiting]
 importance: 1
 category: SystemDesign
 pretty_table: true
@@ -548,7 +548,7 @@ End
 
 This diagram visualizes the core atomic operation of the Sliding Window Log algorithm in the data plane.
 
-{% include figure.liquid loading="eager" path="assets/img/2025/06/rate_limiter_2.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+{% include figure.liquid loading="lazy" path="assets/img/2025/06/rate_limiter_2.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 
 ### 3. Distributed System Challenges
 

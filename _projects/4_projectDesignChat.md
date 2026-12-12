@@ -9,8 +9,8 @@ mermaid:
     enabled: true
     zoomable: true
 date: "2025-08-01"
-description: How to design Chat System
-img: assets/img/2025/chat/1.png
+description: WebSocket gateways, Kafka message routing, Cassandra storage, ordering, offline delivery and online status.
+topics: [WebSockets, Kafka, Cassandra]
 importance: 6
 category: SystemDesign
 giscus_comments: true

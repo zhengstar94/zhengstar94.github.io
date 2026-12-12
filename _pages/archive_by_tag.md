@@ -1,6 +1,6 @@
 ---
 layout: archive-index-category
 permalink: /archive_by_tag/
-title: archive by category
+title: Archive by Category
 nav: false
 ---

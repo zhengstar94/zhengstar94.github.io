@@ -11,42 +11,38 @@ layout: default
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    {% if page.subtitle %}<p class="desc">{{ page.subtitle }}</p>{% endif %}
   </header>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+    <!-- Hero: text first in the DOM so reading, tab and mobile visual order all match -->
+    <div class="about-hero">
+      <div class="about-hero-text">{{ content }}</div>
+
+      {% if page.profile %}
+        <div class="profile">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% assign profile_image_alt = page.profile.alt | default: site.title %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+            {% endif %}
+            {%
+              include figure.liquid loading="eager" fetchpriority="high" path=profile_image_path class=profile_image_class sizes="(min-width: 576px) 270px, 60vw" alt=profile_image_alt
+              cache_bust=true
+            %}
           {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" fetchpriority="high" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    <!--{% if page.news and site.announcements.enabled %}-->
-    <!--  <h2>-->
-    <!--    <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>-->
-    <!--  </h2>-->
-    <!--  {% include news.liquid limit=true %}-->
-    <!--{% endif %}-->
+    <!-- Featured writing -->
+    {% include featured_posts.liquid %}
 
     <!-- Latest posts -->
     {% if site.latest_posts.enabled %}
@@ -54,6 +50,15 @@ layout: default
         <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
       </h2>
       {% include latest_posts.liquid %}
+    {% endif %}
+
+    <!-- Motto -->
+    {% if page.motto %}
+      <div class="about-motto">
+        {% for line in page.motto %}
+          <p lang="{{ line.lang | default: site.lang }}">{{ line.text }}</p>
+        {% endfor %}
+      </div>
     {% endif %}
 
     <!-- Social -->

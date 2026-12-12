@@ -4,6 +4,7 @@ toc:
 giscus_comments: true
 layout: post
 title: "JDBCBatchUpdate"
+description: "Why JPA saveAll stalls on large imports, and how native SQL and JDBC batching with rewriteBatchedStatements compare on a 10,000-row sample."
 date: "2023-12-25"
 pretty_table: true
 categories: 

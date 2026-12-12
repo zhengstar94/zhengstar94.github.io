@@ -8,8 +8,8 @@ mermaid:
     zoomable: true
 title: URL Shortener
 date: "2024-11-03"
-description: How to design a URL Shortener
-img: assets/img/2024/11/DesignaURLShortener.png
+description: Snowflake and Base62 short codes, read-heavy Redis caching, 302 redirects and click counting.
+topics: [ID Generation, Caching, Redis]
 importance: 2
 category: SystemDesign
 giscus_comments: true

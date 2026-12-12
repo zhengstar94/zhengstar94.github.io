@@ -8,8 +8,8 @@ mermaid:
     enabled: true
     zoomable: true
 date: "2025-08-06"
-description: How to design Notification
-img: assets/img/2025/notification/1.png
+description: Multi-channel push, email and SMS delivery with templates, priority queues, retries and Kafka.
+topics: [Kafka, Redis, Priority Queues]
 importance: 5
 category: SystemDesign
 giscus_comments: true

@@ -1,67 +1,41 @@
 ---
-layout: page
-title: learning
+layout: default
+title: Projects
 permalink: /projects/
-description: Personal learning
+description: System design case studies and Python learning exercises
 nav: true
 nav_order: 3
-display_categories: [SystemDesign, Python]
-category_labels:
-  SystemDesign: System Design
-horizontal: false
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ page.category_labels[category] | default: category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
+<div class="post projects">
+  <header class="post-header">
+    <h1 class="post-title">System Design Case Studies</h1>
+    <p class="post-description">Design write-ups for common large-scale systems: requirements, estimates, architecture and trade-offs. These are case studies, not production systems.</p>
+  </header>
+
+  <article>
+    {% assign design_projects = site.projects | where: "category", "SystemDesign" | sort: "importance" %}
     <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
+      {% for project in design_projects %}
+        {% include projects.liquid %}
+      {% endfor %}
     </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
 
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
+    {% assign python_projects = site.projects | where: "category", "Python" | sort: "importance" %}
+    {% if python_projects.size > 0 %}
+      <details class="project-exercises">
+        <summary>Python learning exercises ({{ python_projects.size }})</summary>
+        <ul>
+          {% for project in python_projects %}
+            <li>
+              <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+              {%- if project.description and project.description != project.title %}
+                <span class="project-exercise-desc"> · {{ project.description }}</span>
+              {%- endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  </article>
 </div>

@@ -4,6 +4,7 @@ toc:
 giscus_comments: true
 layout: post
 title: "Algorithm of Rate Limiter"
+description: "Five rate-limiting algorithms, from token bucket to sliding window, compared and implemented in Java."
 date: "2025-07-01"
 categories: 
   - "System Design Other"

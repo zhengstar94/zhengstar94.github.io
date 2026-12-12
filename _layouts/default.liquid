@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang }}">
+{%- comment -%} Language: explicit page.lang > content detection (posts/projects) > site.lang {%- endcomment -%}
+{%- assign html_lang = page.lang | default: site.lang -%}
+{%- if page.lang == nil and page.collection -%}
+  {%- if page.content contains '，' or page.content contains '。' or page.title contains '的' -%}
+    {%- assign html_lang = 'zh-CN' -%}
+  {%- endif -%}
+{%- endif %}
+<html lang="{{ html_lang }}">
   <!-- Head -->
   <head>
     {% if page.redirect %}
