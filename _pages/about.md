@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: '<a href="mailto:xingxingzheng1994@gmail.com">✉️ xingxingzheng1994@gmail.com</a>'
 

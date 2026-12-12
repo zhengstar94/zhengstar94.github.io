@@ -75,7 +75,7 @@ table.table a {
 
 blockquote {
   background: var(--global-blockquote-bg);
-  border-left: 4px solid var(--global-theme-color);
+  border-left: 3px solid var(--global-theme-color);
   border-radius: 0 0.375rem 0.375rem 0;
   color: var(--global-text-color-light);
   margin: 1.25rem 0;
@@ -215,7 +215,6 @@ ul.task-list input[type="checkbox"] {
   .more-info {
     margin-bottom: 5px;
     margin-top: 5px;
-    font-family: monospace;
 
     p {
       display: inline-block;
@@ -517,6 +516,14 @@ ul.task-list input[type="checkbox"] {
     padding: 0 0.4rem;
   }
 
+  .search-kbd {
+    display: none;
+  }
+
+  .search-pill {
+    padding: 0 0.5rem;
+  }
+
   .nav-utility-start {
     margin-left: 0.5rem;
     padding-left: 0.5rem;
@@ -565,9 +572,19 @@ ul.task-list input[type="checkbox"] {
   text-align: center;
 
   .contact-icons {
-    font-size: 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.75rem;
 
     a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+
       i::before {
         color: var(--global-text-color);
         transition: color 0.2s ease-in-out;
@@ -652,12 +669,20 @@ body.sticky-bottom-footer {
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
   color: var(--global-text-color-light);
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
   font-size: 0.875rem;
 
   .container {
     text-align: center;
+  }
+
+  a {
+    color: var(--global-footer-link-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
   }
 }
 
@@ -783,31 +808,25 @@ footer.sticky-bottom {
 
 .header-bar {
   border-bottom: 1px solid var(--global-divider-color);
-  text-align: center;
-  padding-top: 1.5rem;
-  padding-bottom: 2rem;
+  text-align: left;
+  padding-bottom: 1.5rem;
 
   h1 {
-    color: var(--global-theme-color);
-    font-size: clamp(2.25rem, 7vw, 4rem);
-    line-height: 1.15;
+    color: var(--global-text-color);
     margin-bottom: 0;
   }
 
   h2 {
     color: var(--global-text-color-light);
-    font-size: 1.125rem;
-    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0.5rem 0 0;
   }
 }
 
 .tag-category-list {
   border-bottom: 1px solid var(--global-divider-color);
   padding: 1rem 0;
-
-  .chip-list {
-    justify-content: center;
-  }
 }
 
 // Chips (topic / archive jump links)
@@ -1300,8 +1319,14 @@ samp {
 code {
   color: var(--global-code-text-color);
   background-color: var(--global-code-bg-color);
+  border: 1px solid var(--global-divider-color);
   border-radius: 3px;
   padding: 0.15em 0.3em;
+}
+
+pre code,
+.highlight code {
+  border: 0;
 }
 
 // Transitioning Themes

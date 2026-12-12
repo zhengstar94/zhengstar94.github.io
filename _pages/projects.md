@@ -1,6 +1,6 @@
 ---
 layout: page
-title: learning
+title: Projects
 permalink: /projects/
 description: Personal learning
 nav: true

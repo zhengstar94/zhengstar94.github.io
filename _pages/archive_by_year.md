@@ -1,6 +1,6 @@
 ---
 layout: archive-index-year
 permalink: /archive_by_year/
-title: archive by year
+title: Archive by Year
 nav: false
 ---
