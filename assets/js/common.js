@@ -22,7 +22,7 @@ $(document).ready(function () {
   $(".copy-email").on("click", function () {
     var button = this;
     var email = button.getAttribute("data-copy-email");
-    var cta = button.closest(".about-cta");
+    var cta = button.closest(".contact-line");
     var status = cta ? cta.querySelector("[data-copy-status]") : null;
     var setStatus = function (text) {
       if (status) status.textContent = text;
@@ -30,6 +30,8 @@ $(document).ready(function () {
     navigator.clipboard
       .writeText(email)
       .then(function () {
+        // pin the current width so the shorter label does not shift the rest of the line
+        button.style.minWidth = button.getBoundingClientRect().width + "px";
         button.textContent = "Copied \u2713";
         setStatus("Email address copied");
         clearTimeout(button.copyResetTimer);
