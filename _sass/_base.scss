@@ -2030,23 +2030,60 @@ nav[data-toggle="toc"] {
   overflow-y: auto;
 }
 
-// Sidebar TOC lives outside the 780px text column, in the page gutter
-.toc-layout {
-  position: relative;
+// Sidebar-TOC pages: below 1160px the text column stays 830px and the collapsible TOC is used;
+// from 1160px the frame widens to 1128px = 220px TOC + 48px gap + 830px text + 30px padding
+.toc-aside {
+  display: none;
 }
 
-.toc-aside {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 180px;
-
-  &.toc-aside-left {
-    right: calc(100% + 1.5rem);
+@media (min-width: 1160px) {
+  .has-sidebar-toc .container {
+    max-width: 1128px;
   }
 
-  &.toc-aside-right {
-    left: calc(100% + 1.5rem);
+  .has-sidebar-toc .toc-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas: "toc main";
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .has-sidebar-toc .toc-layout:has(.toc-aside-right) {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    grid-template-areas: "main toc";
+  }
+
+  // the full 220px goes to the TOC text (narrower columns made long headings wrap to 3-4 lines);
+  // the divider sits in the middle of the 48px gap instead of eating into the column
+  .has-sidebar-toc .toc-aside {
+    display: block;
+    grid-area: toc;
+    position: sticky;
+    top: 5rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -24px;
+      bottom: 0;
+      width: 1px;
+      background: var(--global-divider-color);
+    }
+  }
+
+  .has-sidebar-toc .toc-aside-right::after {
+    right: auto;
+    left: -24px;
+  }
+
+  .has-sidebar-toc .toc-main {
+    grid-area: main;
+  }
+
+  .has-sidebar-toc .mobile-toc {
+    display: none;
   }
 }
 

@@ -23,18 +23,18 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% if page.toc and page.toc.sidebar %} has-sidebar-toc{% endif %}">
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
     <div class="container {% if page.layout == 'about' %}mt-4{% else %}mt-5{% endif %}" role="main">
       {% if page.toc and page.toc.sidebar %}
-        <!-- The text column keeps the site-wide width; on wide screens (>=1200px) the TOC sits in the
-             gutter beside it, below that the post shows its collapsible mobile TOC instead -->
+        <!-- The text column keeps the site-wide width; from 1160px the frame widens and the TOC becomes
+             a left column (see .has-sidebar-toc), below that the post shows its collapsible TOC instead -->
         <div class="toc-layout">
           <div class="toc-main">{{ content }}</div>
-          <aside class="toc-aside toc-aside-{% if page.toc.sidebar == 'right' %}right{% else %}left{% endif %} d-none d-xl-block">
+          <aside class="toc-aside toc-aside-{% if page.toc.sidebar == 'right' %}right{% else %}left{% endif %}">
             <nav id="toc-sidebar" class="sticky-top"></nav>
           </aside>
         </div>
