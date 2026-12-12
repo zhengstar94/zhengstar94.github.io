@@ -223,23 +223,194 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-.profile.float-right {
-  margin-left: 1rem;
+// Homepage hero: text first in the DOM; photo moves to a right column on wider screens
+
+.post-header .desc {
+  color: var(--global-text-color-light);
+  font-size: 1.125rem;
+  margin-bottom: 0;
 }
 
-.profile.float-left {
-  margin-right: 1rem;
+.about-hero {
+  margin-top: 1.5rem;
+
+  .about-hero-text > :last-child {
+    margin-bottom: 0;
+  }
+
+  .profile {
+    max-width: 60%;
+    margin: 1.5rem auto 0;
+    text-align: center;
+  }
 }
 
 @media (min-width: 576px) {
-  .profile {
-    width: 30%;
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    gap: 2rem;
+    align-items: start;
 
-    .address {
-      p {
-        display: block;
-      }
+    .profile {
+      max-width: none;
+      margin: 0;
     }
+  }
+}
+
+.about-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.btn-cta-primary,
+.btn-cta-primary:hover,
+.btn-cta-primary:focus-visible {
+  background-color: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+}
+
+.btn-cta-primary:hover {
+  filter: brightness(0.92);
+}
+
+.btn-cta-secondary {
+  border-color: var(--global-divider-color);
+  color: var(--global-text-color);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-text-color-light);
+    color: var(--global-text-color);
+  }
+}
+
+// Homepage featured writing: one lead card + compact list, no dates
+
+.featured-writing {
+  margin-top: 3rem;
+
+  > h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .featured-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .featured-summary {
+    color: var(--global-text-color-light);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin: 0.3rem 0 0;
+  }
+
+  .featured-lead {
+    padding: 1.25rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.5rem;
+
+    .featured-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  .featured-metric {
+    color: var(--global-text-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin: 0.4rem 0 0;
+  }
+
+  .featured-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+  }
+
+  .featured-more {
+    margin: 1.25rem 0 0;
+    font-size: 0.9375rem;
+  }
+}
+
+.lang-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.25rem;
+  background: var(--global-code-bg-color);
+  color: var(--global-text-color-light);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+// Homepage motto: closing sign-off after featured writing
+
+.about-motto {
+  margin: 2.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--global-theme-color);
+  color: var(--global-text-color);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .featured-writing {
+    margin-top: 2.5rem;
+  }
+
+  .about-motto {
+    margin: 2rem 0;
+    font-size: 18px;
   }
 }
 
@@ -553,18 +724,6 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// Homepage motto
-
-.motto {
-  margin: 3rem 0;
-  line-height: 2;
-  text-align: center;
-
-  p {
-    margin: 0;
-    font-weight: 600;
-  }
-}
 
 // Social (bottom)
 

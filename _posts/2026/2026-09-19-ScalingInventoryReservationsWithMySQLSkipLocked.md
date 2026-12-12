@@ -8,6 +8,8 @@ mermaid:
     zoomable: true
 giscus_comments: true
 title: "Why Shopify Moved Inventory Reservations from Redis to MySQL"
+description: "Shopify's production move to MySQL SKIP LOCKED with a bounded row pool, plus my own walkthrough of the schema, idempotency and reconciliation SQL."
+lang: zh-CN
 date: "2026-09-19"
 categories:
   - "System Design Other"

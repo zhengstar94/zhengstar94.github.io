@@ -1,0 +1,42 @@
+{% assign featured_items = site.data.featured_posts %}
+{% if featured_items and featured_items.size > 0 %}
+  <section class="featured-writing" aria-labelledby="featured-writing-title">
+    <h2 id="featured-writing-title">Featured Writing</h2>
+
+    {% assign lead_item = featured_items | first %}
+    {% assign lead_post = site.posts | where: 'url', lead_item.url | first %}
+    {% if lead_post %}
+      <div class="featured-lead">
+        <h3 class="featured-title">
+          <a href="{{ lead_post.url | relative_url }}">{{ lead_item.title | default: lead_post.title }}</a>
+          {%- if lead_post.lang == 'zh-CN' %}
+            <span class="lang-badge"><span aria-hidden="true">ZH</span><span class="sr-only">(written in Chinese)</span></span>
+          {%- endif %}
+        </h3>
+        {% if lead_item.metric %}<p class="featured-metric">{{ lead_item.metric }}</p>{% endif %}
+        {% if lead_post.description %}<p class="featured-summary">{{ lead_post.description }}</p>{% endif %}
+      </div>
+    {% endif %}
+
+    <ul class="featured-list">
+      {% for item in featured_items offset: 1 %}
+        {% assign post = site.posts | where: 'url', item.url | first %}
+        {% if post %}
+          <li>
+            <h3 class="featured-title">
+              <a href="{{ post.url | relative_url }}">{{ item.title | default: post.title }}</a>
+              {%- if post.lang == 'zh-CN' %}
+                <span class="lang-badge"><span aria-hidden="true">ZH</span><span class="sr-only">(written in Chinese)</span></span>
+              {%- endif %}
+            </h3>
+            {% if post.description %}<p class="featured-summary">{{ post.description }}</p>{% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+
+    <p class="featured-more">
+      <a href="{{ '/blog/' | relative_url }}">Browse all {{ site.posts.size }} posts &rarr;</a>
+    </p>
+  </section>
+{% endif %}
