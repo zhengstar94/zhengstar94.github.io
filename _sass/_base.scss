@@ -20,7 +20,14 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
+  font-weight: 400;
+}
+
+// Large page titles stay light; body text keeps 400 so CJK glyphs do not turn faint
+.post-header .post-title,
+.header-bar h1 {
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
 
 strong,
@@ -1636,7 +1643,7 @@ html.transition *:after {
   h2,
   h3,
   h4 {
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.35;
   }
 
@@ -1906,8 +1913,29 @@ nav[data-toggle="toc"] {
 }
 
 #toc-sidebar {
+  top: 5rem;
   max-height: calc(100vh - 6rem);
   overflow-y: auto;
+}
+
+// Sidebar TOC lives outside the 780px text column, in the page gutter
+.toc-layout {
+  position: relative;
+}
+
+.toc-aside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 180px;
+
+  &.toc-aside-left {
+    right: calc(100% + 1.5rem);
+  }
+
+  &.toc-aside-right {
+    left: calc(100% + 1.5rem);
+  }
 }
 
 /* Collapsible TOC for small screens (populated from #toc-sidebar in common.js) */
