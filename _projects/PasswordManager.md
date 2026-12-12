@@ -5,7 +5,7 @@ layout: post
 title: Password
 date: "2024-12-17"
 description: Password Manager
-img: assets/img/2024/python/password/password.png
+img: assets/img/2024/python/password/password.webp
 importance: 5
 category: Python
 giscus_comments: true

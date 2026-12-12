@@ -5,7 +5,7 @@ layout: post
 title: Kanye Quotes
 date: "2024-12-18"
 description: Kanye Quotes
-img: assets/img/2024/python/kanye/kanyeQuote.png
+img: assets/img/2024/python/kanye/kanyeQuote.webp
 importance: 8
 category: Python
 giscus_comments: true
