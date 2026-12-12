@@ -90,7 +90,9 @@ layout: default
     </div>
   {% endif %}
 
-  {% if site.related_blog_posts.enabled %}
+  {% include post_nav.liquid %}
+
+  {% if site.related_blog_posts.enabled and page.collection == 'posts' %}
     {% if page.related_posts == null or page.related_posts %}
       {% include related_posts.liquid %}
     {% endif %}

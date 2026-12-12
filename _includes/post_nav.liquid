@@ -1,0 +1,40 @@
+{%- comment -%}
+  Previous / next links at the end of a post.
+  Blog posts: site-wide date order (page.previous is older, page.next is newer).
+  Projects: same-category order by importance, no wrap-around.
+{%- endcomment -%}
+{%- assign nav_prev = nil -%}
+{%- assign nav_next = nil -%}
+{%- if page.collection == 'posts' -%}
+  {%- assign nav_prev = page.previous -%}
+  {%- assign nav_next = page.next -%}
+  {%- assign nav_prev_label = '&larr; Older' -%}
+  {%- assign nav_next_label = 'Newer &rarr;' -%}
+{%- elsif page.collection == 'projects' and page.category -%}
+  {%- assign nav_series = site.projects | where: 'category', page.category | sort: 'importance' -%}
+  {%- for item in nav_series -%}
+    {%- if item.url == page.url -%}
+      {%- unless forloop.first -%}{%- assign nav_prev_index = forloop.index0 | minus: 1 -%}{%- assign nav_prev = nav_series[nav_prev_index] -%}{%- endunless -%}
+      {%- unless forloop.last -%}{%- assign nav_next_index = forloop.index0 | plus: 1 -%}{%- assign nav_next = nav_series[nav_next_index] -%}{%- endunless -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign nav_prev_label = '&larr; Previous' -%}
+  {%- assign nav_next_label = 'Next &rarr;' -%}
+{%- endif -%}
+{%- if nav_prev or nav_next %}
+  <nav class="post-nav" aria-label="Post navigation">
+    {%- if nav_prev %}
+      <a class="post-nav-link post-nav-prev" href="{{ nav_prev.url | relative_url }}" rel="prev">
+        <span class="post-nav-label">{{ nav_prev_label }}</span>
+        <span class="post-nav-title">{{ nav_prev.title }}</span>
+      </a>
+    {%- endif %}
+    {%- if nav_next %}
+      <a class="post-nav-link post-nav-next" href="{{ nav_next.url | relative_url }}" rel="next">
+        <span class="post-nav-label">{{ nav_next_label }}</span>
+        <span class="post-nav-title">{{ nav_next.title }}</span>
+      </a>
+    {%- endif %}
+  </nav>
+{%- endif -%}
