@@ -27,13 +27,6 @@ layout: default
             {% endfor %}
           </div>
         {% endif %}
-
-        <div class="about-cta">
-          <a class="btn-cta btn-cta-primary" href="{{ '/cv/' | relative_url }}">View CV</a>
-          <a class="btn-cta btn-cta-secondary email-fallback" href="mailto:{{ site.email }}">{{ site.email }}</a>
-          <button type="button" class="btn-cta btn-cta-secondary copy-email" data-copy-email="{{ site.email }}">Copy email</button>
-          <span class="sr-only" aria-live="polite" data-copy-status></span>
-        </div>
       </div>
 
       {% if page.profile %}
@@ -72,9 +65,16 @@ layout: default
     <!-- Social -->
     {% if page.social %}
       <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
+        <div class="contact-icons">{% include social.liquid skip_email=true %}</div>
 
-        <div class="contact-note">{{ site.contact_note }}</div>
+        <!-- Email copy + CV: the plain mailto address shows when the Clipboard API is unavailable -->
+        <p class="contact-line">
+          <a class="email-fallback" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <button type="button" class="copy-email text-btn" data-copy-email="{{ site.email }}" aria-label="Copy email address" title="{{ site.email }}">Copy email</button>
+          <span aria-hidden="true"> · </span>
+          <a href="{{ '/cv/' | relative_url }}">CV</a>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </p>
       </div>
     {% endif %}
   </article>

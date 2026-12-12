@@ -259,73 +259,6 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-.about-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0;
-}
-
-// Copy-email button: shown only when <head> found a usable Clipboard API (no layout shift)
-.about-cta .copy-email {
-  display: none;
-  min-width: 7.5rem;
-  justify-content: center;
-  background-color: transparent;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.can-copy .about-cta .copy-email {
-  display: inline-flex;
-}
-
-.can-copy .about-cta .email-fallback {
-  display: none;
-}
-
-.btn-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 1.1rem;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1;
-  transition:
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out,
-    color 0.15s ease-in-out;
-
-  &:hover {
-    text-decoration: none;
-  }
-}
-
-.btn-cta-primary,
-.btn-cta-primary:hover,
-.btn-cta-primary:focus-visible {
-  background-color: var(--global-theme-color);
-  color: var(--global-hover-text-color);
-}
-
-.btn-cta-primary:hover {
-  filter: brightness(0.92);
-}
-
-.btn-cta-secondary {
-  border-color: var(--global-divider-color);
-  color: var(--global-text-color);
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--global-text-color-light);
-    color: var(--global-text-color);
-  }
-}
-
 // Homepage featured writing: one lead card + compact list, no dates
 
 .featured-writing {
@@ -401,10 +334,10 @@ ul.task-list input[type="checkbox"] {
   vertical-align: middle;
 }
 
-// Homepage motto: its own block inside the hero, between the intro and the actions
+// Homepage motto: closes the hero text, right after the intro
 
 .about-motto {
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 0;
   padding-left: 1rem;
   border-left: 3px solid var(--global-theme-color);
   color: var(--global-text-color);
@@ -428,7 +361,7 @@ ul.task-list input[type="checkbox"] {
   }
 
   .about-motto {
-    margin: 1.25rem 0;
+    margin: 1.25rem 0 0;
     font-size: 16px;
   }
 }
@@ -776,9 +709,51 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
-  .contact-note {
-    font-size: 0.8rem;
+  // Email copy + CV text line under the icons
+  .contact-line {
+    margin: 0.25rem 0 0;
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+
+    a {
+      color: var(--global-text-color-light);
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+
+    .copy-email {
+      display: none;
+    }
+
+    .email-fallback {
+      display: inline;
+    }
   }
+}
+
+.text-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+  }
+}
+
+.can-copy .contact-line .copy-email {
+  display: inline-block;
+}
+
+.can-copy .contact-line .email-fallback {
+  display: none;
 }
 
 .wechat-modal {
