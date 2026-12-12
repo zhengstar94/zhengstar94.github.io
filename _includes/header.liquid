@@ -1,42 +1,16 @@
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       <a class="navbar-brand title{% if page.permalink == '/' %} navbar-brand-hidden{% endif %}" href="{{ site.baseurl }}/">
-        {% if site.title == 'blank' %}
-          {% if site.first_name %}
-            <span class="font-weight-bold">
-              {{- site.first_name -}}
-            </span>
-          {% endif %}
-          {% if site.middle_name %}
-            {{- site.middle_name -}}
-          {% endif %}
-          {% if site.last_name %}
-            {{- site.last_name -}}
-          {% endif %}
-        {% else %}
-          {{- site.title -}}
-        {% endif %}
+        {%- if site.title == 'blank' -%}
+          {%- capture brand_full -%}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{%- endcapture -%}
+        {%- else -%}
+          {%- assign brand_full = site.title -%}
+        {%- endif -%}
+        <span class="brand-full">{{ brand_full }}</span><span class="brand-short">{{ site.first_name | default: brand_full }}</span>
       </a>
-      <!-- Navbar Toggle -->
-      <button
-        class="navbar-toggler collapsed ml-auto"
-        type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav ml-auto flex-nowrap">
+      <ul class="navbar-nav ml-auto flex-nowrap">
           <!-- Pages (the homepage is reached through the brand on the left) -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
@@ -90,18 +64,26 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item nav-utility nav-utility-start">
-              <button id="search-toggle" class="search-pill" type="button" title="Search" aria-label="Search" onclick="openSearchModal()">
-                <svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
-                <kbd class="search-kbd">Ctrl K</kbd>
-              </button>
+          <!-- Divider + social icons (icons hidden on small screens; they are listed on /about/) -->
+          <li class="nav-item nav-divider d-none d-md-block" aria-hidden="true"></li>
+          {% if site.github_username %}
+            <li class="nav-item nav-icon d-none d-md-flex">
+              <a class="icon-btn" href="https://github.com/{{ site.github_username }}" title="GitHub" aria-label="GitHub" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            </li>
+          {% endif %}
+          {% if site.linkedin_username %}
+            <li class="nav-item nav-icon d-none d-md-flex">
+              <a class="icon-btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn" aria-label="LinkedIn" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+            </li>
+          {% endif %}
+          {% if site.rss_icon %}
+            <li class="nav-item nav-icon d-none d-md-flex">
+              <a class="icon-btn" href="{{ '/feed.xml' | relative_url }}" title="RSS" aria-label="RSS feed"><i class="fa-solid fa-square-rss" aria-hidden="true"></i></a>
             </li>
           {% endif %}
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
-            <li class="nav-item nav-utility toggle-container{% unless site.search_enabled %} nav-utility-start{% endunless %}">
+            <li class="nav-item nav-utility toggle-container">
               <button id="light-toggle" class="icon-btn" type="button" title="Change theme" aria-label="Change theme">
                 <svg class="svg-icon" id="light-toggle-system" xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" /><path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" /><path d="M3 12h1" /><path d="M12 3v1" /><path d="M5.6 5.6l.7 .7" /><path d="M3 21l18 -18" /></svg>
                 <svg class="svg-icon" id="light-toggle-dark" xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" fill="currentColor" /></svg>
@@ -109,8 +91,7 @@
               </button>
             </li>
           {% endif %}
-        </ul>
-      </div>
+      </ul>
     </div>
   </nav>
   {% if site.enable_progressbar %}

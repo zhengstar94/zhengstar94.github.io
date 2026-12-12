@@ -569,8 +569,10 @@ ul.task-list input[type="checkbox"] {
 
 .navbar {
   min-height: 57px;
+  padding-right: 0;
+  padding-left: 0;
   box-shadow: none;
-  border-bottom: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid transparent;
   background-color: var(--global-navbar-bg-color);
   -webkit-backdrop-filter: saturate(180%) blur(8px);
   backdrop-filter: saturate(180%) blur(8px);
@@ -645,21 +647,32 @@ ul.task-list input[type="checkbox"] {
 
     &:hover,
     &:focus {
-      background-color: var(--global-code-bg-color);
+      background-color: transparent;
       color: var(--global-text-color);
     }
   }
 
   .navbar-nav .nav-item.show > .nav-link {
-    background-color: var(--global-code-bg-color);
+    background-color: transparent;
     color: var(--global-text-color);
   }
 
+  // current page: plain accent text, no box
   .navbar-nav .nav-item.active > .nav-link {
-    border-color: var(--global-divider-color);
+    border-color: transparent;
     background-color: transparent;
     color: var(--global-theme-color);
     font-weight: 500;
+  }
+
+  .brand-short {
+    display: none;
+  }
+
+  // navbar-expand drops the container padding; keep the brand aligned with the text column
+  > .container {
+    padding-right: 15px;
+    padding-left: 15px;
   }
 
   .navbar-brand.social {
@@ -679,46 +692,6 @@ ul.task-list input[type="checkbox"] {
         }
       }
     }
-  }
-}
-
-.navbar-toggler {
-  .icon-bar {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background-color: var(--global-text-color);
-    border-radius: 1px;
-    margin-bottom: 4px;
-    transition: all 0.2s;
-  }
-
-  .top-bar {
-    transform: rotate(45deg);
-    transform-origin: 10% 10%;
-  }
-
-  .middle-bar {
-    opacity: 0;
-  }
-
-  .bottom-bar {
-    transform: rotate(-45deg);
-    transform-origin: 10% 90%;
-  }
-}
-
-.navbar-toggler.collapsed {
-  .top-bar {
-    transform: rotate(0);
-  }
-
-  .middle-bar {
-    opacity: 1;
-  }
-
-  .bottom-bar {
-    transform: rotate(0);
   }
 }
 
@@ -743,66 +716,40 @@ ul.task-list input[type="checkbox"] {
   transform: rotate(180deg);
 }
 
-// Right-hand utility cluster: search pill + theme toggle
-.nav-utility {
+// Right-hand cluster: thin divider, social icons, theme toggle
+.nav-utility,
+.nav-icon {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
 }
 
-.search-pill,
+.nav-divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 0.5rem;
+  background-color: var(--global-divider-color);
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
   height: 32px;
-  border: 1px solid transparent;
+  padding: 0;
+  border: 0;
   border-radius: 7px;
   background-color: transparent;
   color: var(--global-text-color-light);
   cursor: pointer;
-  transition:
-    color 0.15s ease-in-out,
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out;
+  font-size: 1rem;
+  transition: color 0.15s ease-in-out;
 
   &:hover,
   &:focus-visible {
     color: var(--global-text-color);
-    background-color: var(--global-code-bg-color);
+    text-decoration: none;
   }
-}
-
-.search-pill {
-  gap: 0.5rem;
-  padding: 0 0.4rem 0 0.6rem;
-  border-color: var(--global-divider-color);
-  background-color: var(--global-code-bg-color);
-  font-size: 0.8125rem;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--global-text-color-light);
-  }
-}
-
-.icon-btn {
-  width: 32px;
-  padding: 0;
-  margin-left: 0.25rem;
-}
-
-.search-kbd {
-  display: inline-block;
-  padding: 0.05rem 0.35rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 0.25rem;
-  background: var(--global-bg-color);
-  box-shadow: none;
-  color: var(--global-text-color-light);
-  font-family: inherit;
-  font-size: 0.6875rem;
-  line-height: 1.4;
 }
 
 @media (min-width: 768px) {
@@ -810,57 +757,47 @@ ul.task-list input[type="checkbox"] {
     align-items: center;
     gap: 0.125rem;
   }
-
-  .nav-utility-start {
-    margin-left: 0.75rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--global-divider-color);
-  }
 }
 
-// Tablet widths: tighten the bar so brand, links and utilities stay on one line
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .navbar.navbar-light .navbar-nav .nav-item .nav-link {
-    padding: 0 0.4rem;
-  }
-
-  .search-kbd {
-    display: none;
-  }
-
-  .search-pill {
-    padding: 0 0.5rem;
-  }
-
-  .nav-utility-start {
-    margin-left: 0.5rem;
-    padding-left: 0.5rem;
-  }
-}
-
+// Phones: no hamburger, one row of short links and the theme toggle with 40px tap targets
 @media (max-width: 767.98px) {
-  .navbar.navbar-light .navbar-nav .nav-item {
-    padding: 0.125rem 0;
+  .navbar.navbar-light {
+    .brand-full {
+      display: none;
+    }
+
+    .brand-short {
+      display: inline;
+    }
+
+    .navbar-nav {
+      align-items: center;
+    }
+
+    .navbar-nav .nav-item .nav-link {
+      height: 40px;
+      padding: 0 0.4rem;
+    }
   }
 
-  .nav-utility-start {
-    margin-top: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--global-divider-color);
-  }
-
-  .nav-utility {
-    padding: 0.25rem 0;
+  .icon-btn {
+    width: 40px;
+    height: 40px;
   }
 }
 
-// Touch devices: no keyboard shortcut hint, the search icon is enough
-@media (hover: none) {
-  .search-kbd {
-    display: none;
+@media (max-width: 379.98px) {
+  .navbar.navbar-light {
+    .navbar-brand {
+      margin-right: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .navbar-nav .nav-item .nav-link {
+      padding: 0 0.3rem;
+    }
   }
 }
-
 
 // Social (bottom)
 
