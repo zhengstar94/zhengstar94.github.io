@@ -27,15 +27,6 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I'm a software engineer with about 8 years of experience, mainly in back-end development. Since 2022, I've developed and maintained Java backend services & RESTful APIs for HSBC's PayMe, serving 3M+ users.
-
-- Designed and developed the HSBC credit card fee feature for PayMe, reducing top-up fees.
-- Boosted data sync efficiency, reducing process time from 2 hours to 10 minutes.
-- Executed a complete service migration from Azure to AWS, ensuring uninterrupted business continuity.
+I'm a backend software engineer. Since 2022, I've developed and maintained Java backend services & RESTful APIs for HSBC's PayMe, serving 3M+ users.
 
 I write here about system design, databases and distributed systems.
-
-<div class="about-cta">
-  <a class="btn-cta btn-cta-primary" href="{{ '/cv/' | relative_url }}">View CV</a>
-  <a class="btn-cta btn-cta-secondary" href="mailto:{{ site.email | encode_email }}">Email</a>
-</div>

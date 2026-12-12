@@ -17,6 +17,41 @@ $(document).ready(function () {
   });
   $("a").removeClass("waves-effect waves-light");
 
+  // homepage "Copy email": <head> adds .can-copy only when the Clipboard API is usable;
+  // on failure drop it so the plain mailto address shows, and select that address
+  $(".copy-email").on("click", function () {
+    var button = this;
+    var email = button.getAttribute("data-copy-email");
+    var cta = button.closest(".about-cta");
+    var status = cta ? cta.querySelector("[data-copy-status]") : null;
+    var setStatus = function (text) {
+      if (status) status.textContent = text;
+    };
+    navigator.clipboard
+      .writeText(email)
+      .then(function () {
+        button.textContent = "Copied \u2713";
+        setStatus("Email address copied");
+        clearTimeout(button.copyResetTimer);
+        button.copyResetTimer = setTimeout(function () {
+          button.textContent = "Copy email";
+        }, 2000);
+      })
+      .catch(function () {
+        document.documentElement.classList.remove("can-copy");
+        var fallback = cta ? cta.querySelector(".email-fallback") : null;
+        if (fallback) {
+          var range = document.createRange();
+          range.selectNodeContents(fallback);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          fallback.focus();
+        }
+        setStatus("Copy failed, email shown");
+      });
+  });
+
   // wrap Markdown tables so wide ones scroll horizontally instead of overflowing the page
   // (on pretty_table pages bootstrap-table has already built its own scroll container)
   $("#markdown-content table")
