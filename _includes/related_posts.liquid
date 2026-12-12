@@ -1,8 +1,11 @@
 {% assign max_related = site.related_blog_posts.max_related | default: 5 %}
 {% assign related = '' | split: '' %}
+{% comment %} the previous / next posts are already linked above by post_nav.liquid {% endcomment %}
+{% assign skip_prev = page.previous.url | default: '' %}
+{% assign skip_next = page.next.url | default: '' %}
 {% for post in site.posts %}
   {% if related.size >= max_related %}{% break %}{% endif %}
-  {% if post.url == page.url %}{% continue %}{% endif %}
+  {% if post.url == page.url or post.url == skip_prev or post.url == skip_next %}{% continue %}{% endif %}
   {% assign shared = false %}
   {% for c in post.categories %}
     {% if page.categories contains c %}
@@ -18,7 +21,7 @@
   {% assign related_title = 'Recent posts' %}
   {% for post in site.posts %}
     {% if related.size >= max_related %}{% break %}{% endif %}
-    {% if post.url == page.url %}{% continue %}{% endif %}
+    {% if post.url == page.url or post.url == skip_prev or post.url == skip_next %}{% continue %}{% endif %}
     {% assign related = related | push: post %}
   {% endfor %}
 {% endif %}
