@@ -1224,7 +1224,7 @@ button.chip {
 
   // Text-first case-study cards: the whole card is one link
   .project-card {
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--global-divider-color);
     border-radius: 0.5rem;
     color: var(--global-text-color);
     transition: border-color 0.15s ease-in-out;
@@ -1527,7 +1527,7 @@ samp {
 
 code {
   color: var(--global-code-text-color);
-  background-color: var(--global-code-bg-color);
+  background-color: var(--global-soft-bg);
   border: 1px solid var(--global-divider-color);
   border-radius: 3px;
   padding: 0.15em 0.3em;
@@ -1535,7 +1535,42 @@ code {
 
 pre code,
 .highlight code {
+  background-color: transparent;
   border: 0;
+}
+
+// Rouge comments: the stock grey fails contrast on the paper code background
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cs {
+  color: var(--global-text-color-light);
+}
+
+// Washi style: no drop shadows anywhere, layers come from 1px lines and space
+.card,
+.btn,
+.dropdown-menu,
+.hoverable,
+.hoverable:hover,
+.navbar,
+[class*="z-depth-"],
+#back-to-top {
+  box-shadow: none !important;
+}
+
+// Inline links in long-form text: colour alone is too close to the ink, so add a soft underline
+#markdown-content a:not([class]),
+.prose a:not([class]) {
+  border-bottom: 1px solid var(--global-divider-color);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-bottom-color: var(--global-theme-color);
+    text-decoration: none;
+  }
 }
 
 // Transitioning Themes
