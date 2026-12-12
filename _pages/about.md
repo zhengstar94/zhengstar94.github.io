@@ -6,7 +6,7 @@ subtitle: '<a href="mailto:xingxingzheng1994@gmail.com">✉️ xingxingzheng1994
 
 profile:
   align: right
-  image: xingxing.jpg
+  image: xingxing.webp
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>Software Engineer @ HSBC</p>

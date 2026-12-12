@@ -256,10 +256,17 @@ ul.task-list input[type="checkbox"] {
 // Navbar customization
 
 .navbar {
+  min-height: 57px;
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
-  background-color: var(--global-bg-color);
-  opacity: 0.95;
+  background-color: var(--global-navbar-bg-color);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+  backdrop-filter: saturate(180%) blur(8px);
+}
+
+// Homepage: the page heading already shows the name; keep the slot so the navbar height stays put
+.navbar-brand-hidden {
+  visibility: hidden;
 }
 
 .navbar .dropdown-menu {
@@ -277,6 +284,10 @@ ul.task-list input[type="checkbox"] {
   .dropdown-divider {
     border-top: 1px solid var(--global-divider-color) !important;
   }
+}
+
+.navbar .dropdown-item::first-letter {
+  text-transform: uppercase;
 }
 
 .dropdown-item {
@@ -300,21 +311,25 @@ ul.task-list input[type="checkbox"] {
   }
 
   .navbar-nav .nav-item .nav-link {
-    color: var(--global-text-color);
+    color: var(--global-text-color-light);
+    font-size: 0.9375rem;
+    text-transform: capitalize;
+    transition: color 0.15s ease-in-out;
 
-    &:hover {
-      color: var(--global-hover-color);
+    &:hover,
+    &:focus {
+      color: var(--global-text-color);
     }
   }
 
-  .navbar-nav .nav-item.active > .nav-link {
+  .navbar-nav .nav-item.active > .nav-link,
+  .navbar-nav .nav-item.show > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
-    color: var(--global-theme-color);
+    color: var(--global-text-color);
+  }
 
-    &:hover {
-      color: var(--global-hover-color);
-    }
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 500;
   }
 
   .navbar-brand.social {
@@ -377,31 +392,132 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-#light-toggle,
-#search-toggle {
-  padding: 0;
-  border: 0;
-  background-color: inherit;
-  color: var(--global-text-color);
+.svg-icon {
+  flex-shrink: 0;
+  vertical-align: -0.15em;
+}
 
-  &:hover {
-    color: var(--global-hover-color);
+// Archive dropdown: inline chevron instead of Bootstrap's caret
+.navbar .dropdown-toggle::after {
+  display: none;
+}
+
+.nav-chevron {
+  margin-left: 0.2rem;
+  vertical-align: 0;
+  opacity: 0.8;
+  transition: transform 0.15s ease-in-out;
+}
+
+.dropdown.show .nav-chevron {
+  transform: rotate(180deg);
+}
+
+// Right-hand utility cluster: search pill + theme toggle
+.nav-utility {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.search-pill,
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-text-color);
+    background-color: var(--global-code-bg-color);
   }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--global-theme-color);
+  }
+}
+
+.search-pill {
+  gap: 0.5rem;
+  padding: 0 0.4rem 0 0.6rem;
+  border-color: var(--global-divider-color);
+  background-color: var(--global-code-bg-color);
+  font-size: 0.8125rem;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-text-color-light);
+  }
+}
+
+.icon-btn {
+  width: 32px;
+  padding: 0;
+  margin-left: 0.25rem;
 }
 
 .search-kbd {
   display: inline-block;
-  margin-left: 0.25rem;
   padding: 0.05rem 0.35rem;
   border: 1px solid var(--global-divider-color);
   border-radius: 0.25rem;
-  background: transparent;
+  background: var(--global-bg-color);
   box-shadow: none;
   color: var(--global-text-color-light);
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   line-height: 1.4;
-  vertical-align: middle;
+}
+
+@media (min-width: 768px) {
+  .navbar.navbar-light .navbar-nav {
+    align-items: center;
+  }
+
+  .navbar-expand-md .navbar-nav .nav-link {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+    box-shadow: inset 0 -2px 0 var(--global-theme-color);
+  }
+
+  .nav-utility-start {
+    margin-left: 0.75rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--global-divider-color);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+    color: var(--global-theme-color);
+  }
+
+  .nav-utility-start {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .nav-utility {
+    padding: 0.25rem 0;
+  }
 }
 
 // Touch devices: no keyboard shortcut hint, the search icon is enough
@@ -435,7 +551,7 @@ ul.task-list input[type="checkbox"] {
     a {
       i::before {
         color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
+        transition: color 0.2s ease-in-out;
       }
 
       &:hover {
