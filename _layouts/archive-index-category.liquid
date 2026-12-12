@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% assign categories = site.categories | sort %}
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title"><i class="fa-solid fa-tag fa-sm"></i> {{ page.title }}</h1>
+    <p class="post-description">{{ categories.size }} categories, {{ site.posts.size }} posts</p>
+  </header>
+
+  <article class="archive archive-index">
+    <nav class="archive-jump" aria-label="Jump to category">
+      <ul class="chip-list">
+        {% for category in categories %}
+          {% assign category_slug = category[0] | slugify %}
+          <li>
+            <a class="chip" href="#c-{{ category_slug }}">{{ category[0] }} <span class="chip-count">{{ category[1].size }}</span></a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% for category in categories %}
+      {% assign category_slug = category[0] | slugify %}
+      <section class="archive-group" id="c-{{ category_slug }}">
+        <h2 class="archive-group-title">
+          <a href="{{ category_slug | prepend: '/blog/category/' | append: '/' | relative_url }}">{{ category[0] }}</a>
+          <span class="archive-count">{{ category[1].size }}</span>
+        </h2>
+        <ul class="archive-list">
+          {% for post in category[1] %}
+            <li>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+              <a class="post-link" href="{{ post.url | relative_url }}">
+                {%- if post.title and post.title != '' %}{{ post.title }}{% else %}{{ post.excerpt | strip_html | strip }}{% endif -%}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </article>
+</div>
