@@ -1,24 +1,28 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle through light, dark, and system theme settings.
+// Two states, light and dark. Until the first click the site follows the OS preference;
+// a click always flips what is currently shown and stores that choice.
 let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
-  }
+  setThemeSetting(determineComputedTheme() === "dark" ? "light" : "dark");
 };
 
-// Change the theme setting and apply the theme.
+// Store the chosen theme and apply it.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
-
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
+  try {
+    localStorage.setItem("theme", themeSetting);
+  } catch (e) {
+    // storage can be unavailable (e.g. private mode); the theme still applies for this page
+  }
 
   applyTheme();
+};
+
+// Keep the toggle's state and tooltip in line with the shown theme.
+let syncThemeToggle = (theme) => {
+  const toggle = document.getElementById("light-toggle");
+  if (!toggle) return;
+  toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  toggle.setAttribute("title", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
 };
 
 // Apply the computed dark or light theme to the website.
@@ -50,6 +54,7 @@ let applyTheme = () => {
   }
 
   document.documentElement.setAttribute("data-theme", theme);
+  syncThemeToggle(theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -194,48 +199,53 @@ let transTheme = () => {
   }, 500);
 };
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
+// The stored choice: "light", "dark", or null when the visitor has not picked one (follow the OS).
+// A value of "system" from the old three-state toggle is treated as no choice and cleared.
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
+  let themeSetting = null;
+  try {
+    themeSetting = localStorage.getItem("theme");
+    if (themeSetting == "system") {
+      localStorage.removeItem("theme");
+    }
+  } catch (e) {
+    return null;
   }
-  return themeSetting;
+  return themeSetting == "dark" || themeSetting == "light" ? themeSetting : null;
 };
 
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
+// The theme actually shown, "dark" or "light": the stored choice, otherwise the OS preference.
 let determineComputedTheme = () => {
   let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
-    }
-  } else {
+  if (themeSetting) {
     return themeSetting;
   }
+  const userPref = window.matchMedia;
+  if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
+    return "dark";
+  }
+  return "light";
 };
 
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
+  // Runs in <head>: apply the theme before first paint without storing anything.
+  applyTheme();
 
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
+  // The toggle is parsed later: wire it up and sync its state once the DOM is ready.
   document.addEventListener("DOMContentLoaded", function () {
     const mode_toggle = document.getElementById("light-toggle");
+    if (!mode_toggle) return;
 
+    syncThemeToggle(determineComputedTheme());
     mode_toggle.addEventListener("click", function () {
       toggleThemeSetting();
     });
   });
 
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  // Follow OS light/dark changes only while the visitor has not picked a theme.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (determineThemeSetting() === null) {
+      applyTheme();
+    }
   });
 };
