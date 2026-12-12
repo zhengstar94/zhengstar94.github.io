@@ -319,6 +319,7 @@ ul.task-list input[type="checkbox"] {
 
   .navbar-brand {
     color: var(--global-text-color);
+    font-weight: 600;
   }
 
   .navbar-nav .nav-item .nav-link {
@@ -513,7 +514,7 @@ ul.task-list input[type="checkbox"] {
 // Tablet widths: tighten the bar so brand, links and utilities stay on one line
 @media (min-width: 768px) and (max-width: 991.98px) {
   .navbar.navbar-light .navbar-nav .nav-item .nav-link {
-    padding: 0 0.45rem;
+    padding: 0 0.4rem;
   }
 
   .nav-utility-start {
@@ -1034,28 +1035,23 @@ button.chip {
     }
   }
 
-  .card-img-top,
-  .card-img-placeholder {
+  .card-img-top {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
     background: var(--global-thumb-bg);
     border-bottom: 1px solid var(--global-divider-color);
-  }
-
-  .card-img-top {
     object-fit: contain;
     padding: 0.5rem;
   }
 
-  .card-img-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--global-text-color-light);
-    font-size: 3rem;
-    border-top-left-radius: calc(0.25rem - 1px);
-    border-top-right-radius: calc(0.25rem - 1px);
+  // Python covers are all square: let them fill the card edge to edge
+  .project-card-python .card-img-top {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: initial;
+    padding: 0;
+    background: transparent;
   }
 
   .card-title {
