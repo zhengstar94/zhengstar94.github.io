@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: ✉️ xingxingzheng1994@gmail.com  
+subtitle: '<a href="mailto:xingxingzheng1994@gmail.com">✉️ xingxingzheng1994@gmail.com</a>'
 
 profile:
   align: right
@@ -16,7 +16,6 @@ news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
-<br>
 Hi, I'm Xingxing. Welcome to my small corner on the Internet. 
 
 As a `senior cloud backend engineer`, I aim to **enhance system efficiency** and **solve complex problems**. I'm also focused on **refining technical practices** and **product quality**.
@@ -25,14 +24,10 @@ I envision this blog as a platform for sparking innovation and creativity throug
 
 
 
-<div style="text-align: center;">
-<br>
-<br>
-<b>不论在哪，不要被眼前的假象迷惑</b> <br>
-<b>拿到你想要的，然后离开</b> <br>
-<b>You should know where to go</b> <br>
-<b>星光灿烂，我们终能上山</b> <br>
-<br>
-<br>
+<div class="motto">
+<p>不论在哪，不要被眼前的假象迷惑</p>
+<p>拿到你想要的，然后离开</p>
+<p>You should know where to go</p>
+<p>星光灿烂，我们终能上山</p>
 </div>
  
