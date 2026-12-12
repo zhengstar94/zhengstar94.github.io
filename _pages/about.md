@@ -1,6 +1,6 @@
 ---
 layout: about
-title: About
+title: Home
 permalink: /
 subtitle: Senior Software Engineer at Infosys · HSBC PayMe project
 
