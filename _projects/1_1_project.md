@@ -4,8 +4,8 @@ toc:
 layout: post
 title: Rate Limiter
 date: "2025-06-30"
-description: How to design a Rate Limiter
-img: assets/img/2025/06/rate_limiter_2.png
+description: A distributed rate limiter on Redis, with Lua-atomic sliding-window and token-bucket counters and configurable rules.
+topics: [Redis, Lua, Rate Limiting]
 importance: 1
 category: SystemDesign
 pretty_table: true

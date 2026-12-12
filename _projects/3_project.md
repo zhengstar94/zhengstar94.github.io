@@ -8,8 +8,8 @@ mermaid:
     enabled: true
     zoomable: true
 date: "2025-08-01"
-description: How to design YouTube
-img: assets/img/2025/youtube/1.png
+description: Presigned uploads to S3, a Kafka-driven transcoding pipeline and HLS/DASH delivery through a CDN.
+topics: [S3, Kafka, CDN]
 importance: 4
 category: SystemDesign
 giscus_comments: true

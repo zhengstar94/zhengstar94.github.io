@@ -9,9 +9,10 @@ mermaid:
     enabled: true
     zoomable: true
 date: "2025-09-14"
-description: How to design TicketMaster
-img: assets/img/2025/Ticket/TicketMaster.png
-importance: 6
+description: Seat holds with Redis TTL locks, a virtual waiting queue and Elasticsearch event search on PostgreSQL.
+topics: [Redis, Distributed Locks, PostgreSQL]
+lang: zh-CN
+importance: 7
 category: SystemDesign
 giscus_comments: true
 

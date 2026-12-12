@@ -1199,42 +1199,69 @@ button.chip {
     }
   }
 
-  .card {
-    img {
-      width: 100%;
+  // Text-first case-study cards: the whole card is one link
+  .project-card {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 0.5rem;
+    color: var(--global-text-color);
+    transition: border-color 0.15s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--global-theme-color);
     }
 
-    > figure {
-      margin: 0;
-
-      > picture {
-        display: block;
-      }
+    .card-text {
+      margin-bottom: 0;
     }
-  }
-
-  .card-img-top {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    background: var(--global-thumb-bg);
-    border-bottom: 1px solid var(--global-divider-color);
-    object-fit: contain;
-    padding: 0.5rem;
-  }
-
-  // Python covers are all square: let them fill the card edge to edge
-  .project-card-python .card-img-top {
-    height: auto;
-    aspect-ratio: auto;
-    object-fit: initial;
-    padding: 0;
-    background: transparent;
   }
 
   .card-title {
     font-size: 1.25rem;
     font-weight: 600;
+  }
+
+  .project-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+
+    li {
+      padding: 0.1rem 0.55rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+      color: var(--global-text-color-light);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+  }
+
+  .project-exercises {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--global-divider-color);
+
+    summary {
+      color: var(--global-text-color);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0.75rem 0 0;
+    }
+
+    li + li {
+      margin-top: 0.25rem;
+    }
+
+    .project-exercise-desc {
+      color: var(--global-text-color-light);
+      font-size: 0.875rem;
+    }
   }
 
   .card-body {
