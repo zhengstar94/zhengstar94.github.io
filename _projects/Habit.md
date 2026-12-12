@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Habit
+title: Habit Tracker
 date: "2024-12-18"
-description: track habit
-img: 
+description: Creates a Pixela user and graph through its REST API and posts a daily pixel to track a habit.
+topics: [requests, REST API, Pixela]
 importance: 10
 category: Python
 giscus_comments: true

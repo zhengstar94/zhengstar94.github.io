@@ -56,9 +56,10 @@
           {% for p in sorted_pages %}
             {% if p.nav and p.autogen == null %}
               {% if p.dropdown %}
+                {% comment %} Active by URL; project detail pages count under their category's list {% endcomment %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
-                  {% if page.title == child.title %}
+                  {% if page.url == child.permalink or page.collection == 'projects' and page.category == child.category %}
                     {% assign has_active_child = true %}
                   {% endif %}
                 {% endfor %}
@@ -83,7 +84,7 @@
                       {% if child.title == 'divider' %}
                         <div class="dropdown-divider"></div>
                       {% else %}
-                        <a class="dropdown-item {% if page.title == child.title %}active{% endif %}" href="{{ child.permalink | relative_url }}">
+                        <a class="dropdown-item {% if page.url == child.permalink or page.collection == 'projects' and page.category == child.category %}active{% endif %}" href="{{ child.permalink | relative_url }}">
                           {{- child.title -}}
                         </a>
                       {% endif %}

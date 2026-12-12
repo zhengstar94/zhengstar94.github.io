@@ -1,11 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
-title: Email
+title: Birthday Emailer
 date: "2024-12-18"
-description: Auto send birthday email
-img: assets/img/2024/python/email/email.png
+description: Reads birthdays from a CSV with pandas and emails a random letter template through smtplib on the day.
+topics: [pandas, smtplib, CSV]
 importance: 7
 category: Python
 giscus_comments: true

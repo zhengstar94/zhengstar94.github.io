@@ -1,10 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
 title: Snake Game
 date: "2024-12-12"
-description: Snake Game
+description: Classic Snake in Turtle graphics with random food, a growing tail and a saved high score.
+topics: [Turtle, OOP]
 importance: 1
 category: Python
 giscus_comments: true

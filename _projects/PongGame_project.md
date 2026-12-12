@@ -1,10 +1,9 @@
 ---
-toc:
-    sidebar: left
 layout: post
 title: Pong Game
 date: "2024-12-12"
-description: Pong Game
+description: Two-player Pong in Turtle graphics, with paddles, ball and scoreboard as separate classes.
+topics: [Turtle, OOP]
 importance: 2
 category: Python
 giscus_comments: true
