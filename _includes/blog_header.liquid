@@ -1,0 +1,59 @@
+{% assign blog_name_size = site.blog_name | size %}
+{% assign blog_description_size = site.blog_description | size %}
+{% if blog_name_size > 0 or blog_description_size > 0 %}
+  <div class="header-bar">
+    {% if blog_name_size > 0 %}<h1>{{ site.blog_name }}</h1>{% endif %}
+    {% if blog_description_size > 0 %}<h2>{{ site.blog_description }}</h2>{% endif %}
+  </div>
+{% endif %}
+
+{% assign topics_size = site.display_tags.size | plus: site.display_categories.size %}
+{% if topics_size > 0 %}
+  <nav class="tag-category-list" aria-label="Topics">
+    <ul class="chip-list">
+      {% for tag in site.display_tags %}
+        <li>
+          <a class="chip" href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}"
+            ><i class="fa-solid fa-hashtag fa-xs" aria-hidden="true"></i> {{ tag }}</a
+          >
+        </li>
+      {% endfor %}
+      {% for category in site.display_categories %}
+        <li>
+          <a class="chip" href="{{ category | slugify | prepend: '/blog/category/' | append: '/' | relative_url }}"
+            ><i class="fa-solid fa-tag fa-xs" aria-hidden="true"></i> {{ category }}</a
+          >
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+
+{% assign featured_posts = site.posts | where: 'featured', 'true' %}
+{% if featured_posts.size > 0 %}
+  <div class="featured-posts row row-cols-1 row-cols-md-2 mt-4">
+    {% for post in featured_posts %}
+      {% if post.external_source == blank %}
+        {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+      {% else %}
+        {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+      {% endif %}
+      <div class="col mb-4">
+        <a class="card hoverable h-100" href="{{ post.url | relative_url }}">
+          <div class="card-body">
+            <div class="float-right"><i class="fa-solid fa-thumbtack fa-xs" aria-hidden="true"></i></div>
+            <h3 class="card-title">{{ post.title }}</h3>
+            {% if post.description != blank %}
+              <p class="card-text">{{ post.description }}</p>
+            {% endif %}
+            <p class="post-meta">
+              {{ read_time }} min read &nbsp; &middot; &nbsp; <i class="fa-solid fa-calendar fa-sm" aria-hidden="true"></i>
+              {{ post.date | date: '%Y' }}
+            </p>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+  <hr>
+{% endif %}

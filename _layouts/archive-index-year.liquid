@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{% assign posts_by_year = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title"><i class="fa-solid fa-calendar fa-sm"></i> {{ page.title }}</h1>
+    <p class="post-description">{{ site.posts.size }} posts, grouped by year</p>
+  </header>
+
+  <article class="archive archive-index">
+    <nav class="archive-jump" aria-label="Jump to year">
+      <ul class="chip-list">
+        {% for year in posts_by_year %}
+          <li>
+            <a class="chip" href="#y{{ year.name }}">{{ year.name }} <span class="chip-count">{{ year.size }}</span></a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% for year in posts_by_year %}
+      <section class="archive-group" id="y{{ year.name }}">
+        <h2 class="archive-group-title">
+          <a href="{{ year.name | prepend: '/blog/' | append: '/' | relative_url }}">{{ year.name }}</a>
+          <span class="archive-count">{{ year.size }}</span>
+        </h2>
+        <ul class="archive-list">
+          {% for post in year.items %}
+            <li>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d' }}</time>
+              {% if post.redirect == blank %}
+                <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              {% elsif post.redirect contains '://' %}
+                <a class="post-link" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+              {% else %}
+                <a class="post-link" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </article>
+</div>
