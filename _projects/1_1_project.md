@@ -548,7 +548,7 @@ End
 
 This diagram visualizes the core atomic operation of the Sliding Window Log algorithm in the data plane.
 
-{% include figure.liquid loading="eager" path="assets/img/2025/06/rate_limiter_2.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+{% include figure.liquid loading="lazy" path="assets/img/2025/06/rate_limiter_2.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 
 ### 3. Distributed System Challenges
 
