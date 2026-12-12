@@ -23,11 +23,10 @@ h6 {
   font-weight: 400;
 }
 
-// Large page titles stay light; body text keeps 400 so CJK glyphs do not turn faint
+// Large page titles: regular weight, default tracking
 .post-header .post-title,
 .header-bar h1 {
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-weight: 400;
 }
 
 strong,
@@ -251,6 +250,7 @@ ul.task-list input[type="checkbox"] {
   // intro reads light: muted text, emphasis carried by ink rather than extra weight
   .about-hero-text {
     color: var(--global-text-color-light);
+    line-height: 1.75;
 
     strong {
       color: var(--global-text-color);
@@ -355,10 +355,20 @@ ul.task-list input[type="checkbox"] {
 
 .latest-posts {
   margin-top: 2rem;
+
+  .post-row {
+    min-height: 36px;
+    padding: 0.35rem 0;
+  }
 }
 
 .blog-rows {
   margin: 1.25rem 0 2rem;
+
+  .post-row {
+    min-height: 44px;
+    padding: 0.6rem 0;
+  }
 }
 
 .post-rows {
@@ -438,11 +448,25 @@ ul.task-list input[type="checkbox"] {
   .post-row-title {
     grid-area: title;
   }
+
+  .latest-posts .post-row {
+    min-height: 0;
+    padding: 0.4rem 0;
+  }
+
+  .blog-rows .post-row {
+    min-height: 0;
+    padding: 0.6rem 0;
+  }
 }
 
 // About page: single reading column with a three-column work timeline
 
 .about-page {
+  .prose {
+    line-height: 1.75;
+  }
+
   .prose > h2 {
     font-size: 1.25rem;
     margin: 2.25rem 0 1rem;
@@ -1666,7 +1690,7 @@ html.transition *:after {
 // Long-form post content
 
 #markdown-content {
-  line-height: 1.8;
+  line-height: 1.85;
   overflow-wrap: break-word;
   text-autospace: normal;
 
@@ -1698,9 +1722,7 @@ html.transition *:after {
 
   h2 {
     font-size: 1.6rem;
-    margin: 2.5rem 0 1rem;
-    padding-bottom: 0.3rem;
-    border-bottom: 1px solid var(--global-divider-color);
+    margin: 2.75rem 0 1rem;
   }
 
   h3 {
@@ -1722,29 +1744,62 @@ html.transition *:after {
     height: auto;
   }
 
-  .table-wrapper {
+  // Tables (sd style). Covers MDB (td weight 300), Bootstrap .table and bootstrap-table on pretty_table pages
+  .table-wrapper,
+  .bootstrap-table .fixed-table-container {
     margin: 0 0 1.25rem;
     overflow-x: auto;
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 7px;
+  }
+
+  .bootstrap-table {
+    margin-bottom: 1.25rem;
+
+    .fixed-table-container {
+      margin: 0;
+    }
   }
 
   table:not(.rouge-table) {
     width: 100%;
+    margin: 0;
+    border: 0;
     border-collapse: collapse;
     color: inherit;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.8;
 
     th,
     td {
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--global-divider-color);
+      padding: 12px 14px;
+      border: 0;
+      border-right: 1px solid var(--global-divider-color);
+      border-bottom: 1px solid var(--global-divider-color);
       text-align: left;
       vertical-align: top;
     }
 
-    thead th {
-      background: var(--global-code-bg-color);
-      font-weight: 600;
+    td {
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    th {
+      background: var(--global-soft-bg);
+      color: var(--global-text-color);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
     }
   }
 
@@ -1753,8 +1808,13 @@ html.transition *:after {
     padding: 0;
 
     .th-inner {
-      padding: 0.5rem 0.75rem;
+      padding: 12px 14px;
     }
+  }
+
+  .bootstrap-table .table-hover tbody tr:hover {
+    background-color: var(--global-soft-bg);
+    color: inherit;
   }
 }
 
@@ -1937,11 +1997,13 @@ nav[data-toggle="toc"] {
 
   .nav .nav > li > a {
     font-size: 0.8125rem;
+    font-weight: 400;
   }
 
   .nav > li > a {
     color: var(--global-text-color);
     font-size: 0.8125rem;
+    font-weight: 400;
 
     &:hover {
       color: var(--global-hover-color);
@@ -1953,6 +2015,7 @@ nav[data-toggle="toc"] {
     color: var(--global-theme-color);
     border-left-color: var(--global-theme-color);
     font-size: 0.8125rem;
+    font-weight: 400;
 
     &:hover {
       color: var(--global-hover-color);
