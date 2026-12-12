@@ -1103,6 +1103,135 @@ html.transition *:after {
   }
 }
 
+// Long-form post content
+
+#markdown-content {
+  line-height: 1.8;
+  overflow-wrap: break-word;
+  text-autospace: normal;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-bottom: 1.1em;
+  }
+
+  li + li {
+    margin-top: 0.25em;
+  }
+
+  li > ul,
+  li > ol {
+    margin: 0.25em 0 0;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin: 2rem 0 0.75rem;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .table-wrapper {
+    margin: 0 0 1.25rem;
+    overflow-x: auto;
+  }
+
+  table:not(.rouge-table) {
+    width: 100%;
+    border-collapse: collapse;
+    color: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+
+    th,
+    td {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--global-divider-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--global-code-bg-color);
+      font-weight: 600;
+    }
+  }
+
+  // pretty_table pages: bootstrap-table pads .th-inner itself
+  .bootstrap-table table thead th {
+    padding: 0;
+
+    .th-inner {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+}
+
+// Related posts (end of article)
+
+.related-posts {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--global-divider-color);
+  }
+
+  time {
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+}
+
 progress {
   /* Positioning */
   position: fixed;
@@ -1181,6 +1310,17 @@ progress::-moz-progress-bar {
     color: var(--global-hover-color);
     opacity: 1;
   }
+
+  .copy:focus-visible {
+    opacity: 1;
+  }
+}
+
+// Touch devices have no hover, so keep the copy button visible
+@media (hover: none) {
+  .code-display-wrapper .copy {
+    opacity: 0.7;
+  }
 }
 
 .btn-group.dropdown {
@@ -1236,12 +1376,12 @@ nav[data-toggle="toc"] {
   top: 5rem;
 
   .nav .nav > li > a {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 
   .nav > li > a {
     color: var(--global-text-color);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 
     &:hover {
       color: var(--global-hover-color);
@@ -1252,7 +1392,7 @@ nav[data-toggle="toc"] {
   .nav-link.active {
     color: var(--global-theme-color);
     border-left-color: var(--global-theme-color);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 
     &:hover {
       color: var(--global-hover-color);
@@ -1261,13 +1401,50 @@ nav[data-toggle="toc"] {
   }
 }
 
-/* small screens */
-@media (max-width: 576px) {
-  /* override stickyness so that the navigation does not follow scrolling */
-  nav[data-toggle="toc"] {
-    visibility: hidden;
-    height: 0;
-    top: 0;
+#toc-sidebar {
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+}
+
+/* Collapsible TOC for small screens (populated from #toc-sidebar in common.js) */
+.mobile-toc {
+  margin: 1rem 0 1.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  background: var(--global-card-bg-color);
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding-left: 0;
+  }
+
+  > ul {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  ul ul {
+    margin-top: 0;
+    padding-left: 1rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.3rem 0;
+    color: var(--global-text-color);
+    font-size: 0.9375rem;
+
+    &:hover {
+      color: var(--global-hover-color);
+      text-decoration: none;
+    }
   }
 }
 

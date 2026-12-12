@@ -17,6 +17,15 @@ $(document).ready(function () {
   });
   $("a").removeClass("waves-effect waves-light");
 
+  // wrap Markdown tables so wide ones scroll horizontally instead of overflowing the page
+  // (on pretty_table pages bootstrap-table has already built its own scroll container)
+  $("#markdown-content table")
+    .not(".rouge-table")
+    .filter(function () {
+      return !$(this).closest("pre, .highlight, .table-wrapper, .bootstrap-table").length;
+    })
+    .wrap('<div class="table-wrapper"></div>');
+
   // bootstrap-toc
   if ($("#toc-sidebar").length) {
     // remove related publications years from the TOC
@@ -25,10 +34,25 @@ $(document).ready(function () {
     });
     var navSelector = "#toc-sidebar";
     var $myNav = $(navSelector);
-    Toc.init($myNav);
+    var $tocScope = $("#markdown-content");
+    if (!$tocScope.length) $tocScope = $(".cv");
+    if (!$tocScope.length) $tocScope = $('[role="main"] .post');
+    Toc.init({ $nav: $myNav, $scope: $tocScope });
     $("body").scrollspy({
       target: navSelector,
     });
+
+    // collapsible TOC for small screens, cloned from the sidebar
+    var $mobileToc = $(".mobile-toc");
+    var $tocList = $myNav.children("ul").clone();
+    if ($mobileToc.length && $tocList.find("a").length) {
+      $tocList.find("ul").addBack().removeAttr("class");
+      $tocList.find("a").removeAttr("class");
+      $mobileToc.append($tocList).prop("hidden", false);
+      $mobileToc.on("click", "a", function () {
+        $mobileToc.prop("open", false);
+      });
+    }
   }
 
   // add css to jupyter notebooks

@@ -1,18 +1,38 @@
-{% assign have_related_posts = false %}
-{% for post in site.related_posts | limit: site.related_blog_posts.max_related %}
-  {% unless have_related_posts %}
-    {% assign have_related_posts = true %}
-    <br>
-    <hr>
-    <br>
-    <ul class="list-disc pl-8"></ul>
-
-    <!-- Adds related posts to the end of an article -->
-    <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2>
-    <p class="mb-2">Here are some more articles you might like to read next:</p>
-  {% endunless %}
-
-  <li class="my-2">
-    <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-  </li>
+{% assign max_related = site.related_blog_posts.max_related | default: 5 %}
+{% assign related = '' | split: '' %}
+{% for post in site.posts %}
+  {% if related.size >= max_related %}{% break %}{% endif %}
+  {% if post.url == page.url %}{% continue %}{% endif %}
+  {% assign shared = false %}
+  {% for c in post.categories %}
+    {% if page.categories contains c %}
+      {% assign shared = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% if shared %}{% assign related = related | push: post %}{% endif %}
 {% endfor %}
+
+{% assign related_title = 'Related posts' %}
+{% if related.size == 0 %}
+  {% assign related_title = 'Recent posts' %}
+  {% for post in site.posts %}
+    {% if related.size >= max_related %}{% break %}{% endif %}
+    {% if post.url == page.url %}{% continue %}{% endif %}
+    {% assign related = related | push: post %}
+  {% endfor %}
+{% endif %}
+
+{% if related.size > 0 %}
+  <section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title" data-toc-skip>{{ related_title }}</h2>
+    <ul>
+      {% for post in related %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

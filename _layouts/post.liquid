@@ -18,7 +18,7 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
-      Created in {{ page.date | date: '%B %d, %Y' }}
+      Published on {{ page.date | date: '%B %d, %Y' }}
       {% if page.author %}by {{ page.author }}{% endif %}
       {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
       {% if page.meta %}• {{ page.meta }}{% endif %}
@@ -60,6 +60,12 @@ layout: default
       {% endif %}
     </p>
   </header>
+
+  {% if page.toc and page.toc.sidebar %}
+    <details class="mobile-toc d-md-none" hidden>
+      <summary>Contents</summary>
+    </details>
+  {% endif %}
 
   <article class="post-content">
     {% if page.toc and page.toc.beginning %}
