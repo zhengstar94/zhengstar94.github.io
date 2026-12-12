@@ -17,7 +17,24 @@ layout: default
   <article>
     <!-- Hero: text first in the DOM so reading, tab and mobile visual order all match -->
     <div class="about-hero">
-      <div class="about-hero-text">{{ content }}</div>
+      <div class="about-hero-text">
+        {{ content }}
+
+        {% if page.motto %}
+          <div class="about-motto">
+            {% for line in page.motto %}
+              <p lang="{{ line.lang | default: site.lang }}">{{ line.text }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="about-cta">
+          <a class="btn-cta btn-cta-primary" href="{{ '/cv/' | relative_url }}">View CV</a>
+          <a class="btn-cta btn-cta-secondary email-fallback" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <button type="button" class="btn-cta btn-cta-secondary copy-email" data-copy-email="{{ site.email }}">Copy email</button>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+      </div>
 
       {% if page.profile %}
         <div class="profile">
@@ -50,15 +67,6 @@ layout: default
         <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
       </h2>
       {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Motto -->
-    {% if page.motto %}
-      <div class="about-motto">
-        {% for line in page.motto %}
-          <p lang="{{ line.lang | default: site.lang }}">{{ line.text }}</p>
-        {% endfor %}
-      </div>
     {% endif %}
 
     <!-- Social -->
