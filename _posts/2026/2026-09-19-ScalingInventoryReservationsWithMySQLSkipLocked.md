@@ -18,9 +18,6 @@ references:
     title: "We replaced Redis with MySQL for inventory reservations—and it scaled"
     year: 2026
     url: "https://shopify.engineering/scaling-inventory-reservations"
-  - author: "37signals"
-    title: "Solid Queue"
-    url: "https://github.com/rails/solid_queue"
 reference_note: "表结构、SQL 以及幂等、对账等补充内容是本文在原文基础上的工程推演。"
 ---
 
