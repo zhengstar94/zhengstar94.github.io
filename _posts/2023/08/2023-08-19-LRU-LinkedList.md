@@ -3,7 +3,7 @@ toc:
   beginning: true
 giscus_comments: true
 layout: post
-title: "LRU LinkedList"
+title: "Implementing an LRU Cache with a Doubly Linked List"
 date: "2023-08-19"
 categories: 
   - "Algorithms"

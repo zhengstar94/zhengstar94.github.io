@@ -3,7 +3,7 @@ toc:
     sidebar: left
 giscus_comments: true
 layout: post
-title: "Group cycle"
+title: "Grouped Loop Pattern in Algorithms"
 date: "2025-04-07"
 categories: 
   - "Algorithms"
