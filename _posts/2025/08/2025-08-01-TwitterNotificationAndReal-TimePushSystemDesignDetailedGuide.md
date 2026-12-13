@@ -8,7 +8,7 @@ mermaid:
     zoomable: true
 giscus_comments: true
 layout: post
-title: "Twitter Notification and Real-Time Push System Design Detailed Guide"
+title: "Twitter: Notifications & Real-time Push"
 date: "2025-08-01"
 categories: 
   - "System Design"

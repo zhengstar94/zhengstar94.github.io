@@ -2,13 +2,15 @@
 <html lang="{{ site.lang }}">
   <head>
     <meta charset="utf-8">
-    {% assign redirect_url = page.redirect_to | relative_url %}
+    {% assign target_path = page.redirect.to | default: page.redirect_to | remove: site.url %}
+    {% assign redirect_url = target_path | relative_url %}
+    {% assign target_page = site.pages | where: 'url', target_path | first %}
     <title>This page has moved | {{ site.title }}</title>
     <meta http-equiv="refresh" content="0; url={{ redirect_url }}">
-    <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+    <link rel="canonical" href="{{ target_path | absolute_url }}">
     <meta name="robots" content="noindex">
   </head>
   <body>
-    <p>This page has moved to <a href="{{ redirect_url }}">About</a>.</p>
+    <p>This page has moved to <a href="{{ redirect_url }}">{{ target_page.title | default: redirect_url }}</a>.</p>
   </body>
 </html>
