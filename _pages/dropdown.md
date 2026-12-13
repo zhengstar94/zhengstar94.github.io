@@ -9,7 +9,7 @@ children:
   - title: By Year
     permalink: /archive_by_year/
   - title: By Category
-    permalink: /archive_by_tag/
+    permalink: /archive_by_category/
   - title: divider
   - title: System Design
     permalink: /projects/
