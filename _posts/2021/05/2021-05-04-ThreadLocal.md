@@ -6,7 +6,7 @@ layout: post
 title: "ThreadLocal"
 date: "2021-05-04"
 categories: 
-  - "Backend Thread"
+  - "Concurrency"
 ---
 
 ## 简介

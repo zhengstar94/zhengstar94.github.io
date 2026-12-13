@@ -6,7 +6,7 @@ layout: post
 title: "Spring手写实现AOP"
 date: "2021-09-04"
 categories: 
-  - "Backend Spring"
+  - "Spring"
 ---
 
 # Spring手写实现AOP

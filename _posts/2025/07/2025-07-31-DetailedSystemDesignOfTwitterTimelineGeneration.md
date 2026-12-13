@@ -11,7 +11,7 @@ layout: post
 title: "Detailed System Design of Twitter Timeline Generation"
 date: "2025-07-31"
 categories: 
-  - "System Design Other"
+  - "System Design"
 ---
 
 

@@ -6,7 +6,7 @@ title: "Interview"
 date: "2021-08-01"
 tags: pic
 categories: 
-  - "Interview Pic"
+  - "Notes"
 ---
 
 ![image.png](/assets/img/2021/08/interview.webp)

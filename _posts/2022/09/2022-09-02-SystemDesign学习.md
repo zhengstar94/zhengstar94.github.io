@@ -6,7 +6,7 @@ layout: post
 title: "System Design学习"
 date: "2022-09-02"
 categories: 
-  - "Interview"
+  - "Notes"
 ---
 
 ## 关于系统设计

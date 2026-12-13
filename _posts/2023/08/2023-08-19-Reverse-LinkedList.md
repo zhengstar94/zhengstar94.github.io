@@ -6,7 +6,7 @@ layout: post
 title: "Reverse LinkedList"
 date: "2025-09-21"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 # Reverse Linked List

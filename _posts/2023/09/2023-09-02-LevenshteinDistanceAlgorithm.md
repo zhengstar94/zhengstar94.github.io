@@ -6,7 +6,7 @@ layout: post
 title: "Levenshtein Distance Algorithm"
 date: "2023-09-02"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 # Levenshtein Distance Algorithm

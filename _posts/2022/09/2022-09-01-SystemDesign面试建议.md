@@ -6,7 +6,7 @@ layout: post
 title: "System Design面试建议"
 date: "2022-09-01"
 categories: 
-  - "Interview"
+  - "Notes"
 ---
 
 # System Design面试建议

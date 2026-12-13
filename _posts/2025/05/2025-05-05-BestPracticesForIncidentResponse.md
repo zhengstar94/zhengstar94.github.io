@@ -6,7 +6,7 @@ layout: post
 title: "Best Practices for Incident Response"
 date: "2025-05-05"
 categories: 
-  - "Work"
+  - "Notes"
 ---
 
 

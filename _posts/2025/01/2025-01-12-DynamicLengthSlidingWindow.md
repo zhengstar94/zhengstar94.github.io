@@ -7,7 +7,7 @@ title: "双指针 - 滑动窗口"
 date: "2025-09-06"
 pretty_table: true
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 giscus_comments: true
 ---
 

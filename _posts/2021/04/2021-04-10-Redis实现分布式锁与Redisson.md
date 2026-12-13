@@ -6,7 +6,7 @@ layout: post
 title: "Redis实现分布式锁与Redisson"
 date: "2021-04-10"
 categories: 
-  - "Backend Redis"
+  - "Redis"
 ---
 
 

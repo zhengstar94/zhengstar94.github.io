@@ -6,7 +6,7 @@ title: "Solving problems from scratch"
 date: "2021-08-15"
 tags: pic
 categories: 
-  - "Interview Pic"
+  - "Notes"
 ---
 
 # Solving problems from scratch

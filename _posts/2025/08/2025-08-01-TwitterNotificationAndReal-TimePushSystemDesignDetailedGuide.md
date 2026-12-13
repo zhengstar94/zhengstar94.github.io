@@ -11,7 +11,7 @@ layout: post
 title: "Twitter Notification and Real-Time Push System Design Detailed Guide"
 date: "2025-08-01"
 categories: 
-  - "System Design Other"
+  - "System Design"
 ---
 
 

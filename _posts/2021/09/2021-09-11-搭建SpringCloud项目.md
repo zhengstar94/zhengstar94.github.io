@@ -6,7 +6,7 @@ layout: post
 title: "搭建SpringCloud项目"
 date: "2021-09-11"
 categories: 
-  - "Backend Spring"
+  - "Spring"
 ---
 
 # 搭建SpringCloud项目

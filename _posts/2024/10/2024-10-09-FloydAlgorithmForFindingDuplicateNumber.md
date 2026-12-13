@@ -6,7 +6,7 @@ layout: post
 title: "Floyd's Algorithm for Finding Duplicate Number"
 date: "2024-10-09"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 
