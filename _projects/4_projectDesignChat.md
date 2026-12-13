@@ -14,7 +14,12 @@ topics: [WebSockets, Kafka, Cassandra]
 importance: 6
 category: SystemDesign
 giscus_comments: true
-
+references:
+  - author: "Apache Kafka"
+    title: "Kafka Official Documentation"
+    url: "https://kafka.apache.org/documentation/"
+  - author: "Martin Kleppmann"
+    title: "Designing Data-Intensive Applications"
 ---
 
 
@@ -1025,4 +1030,3 @@ A stably running system requires robust monitoring and efficient operations, cov
 
 This design constructs a high-availability, scalable chat system for hundreds of millions of DAU through a Q&A format, addressing challenges like high concurrent connections and reliable message delivery using layered architecture, WebSocket, Kafka, and Cassandra. Core processes focus on communication protocols (WebSocket) and message flows (read diffusion), with foundational support for secondary features like online status and group scaling. Bottleneck analysis provides optimization strategies for concurrent connections, message throughput, and storage costs to ensure stable operation under high load. Actual implementation should iterate based on specific scale, emphasizing trade-offs (e.g., WebSocket vs HTTP long polling) and capacity estimation. The document combines requirements clarification to future optimizations, adding code examples, diagrams, and tables for practicality. Through these elements, this guide provides a comprehensive technical framework for building similar hundreds-of-millions DAU chat systems, while offering clear thinking paths and visual aids for interview preparation.
 
-**References**: Kafka official documentation (https://kafka.apache.org/documentation/); System design books like 《Designing Data-Intensive Applications》 by Martin Kleppmann; Future extensions: Integrate LLMs like ChatGPT for intelligent replies, value-added services based on behavior analysis.
