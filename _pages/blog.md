@@ -17,9 +17,7 @@ pagination:
 ---
 
 <div class="post">
-  {% if paginator.page == 1 %}
-    {% include blog_header.liquid %}
-  {% endif %}
+  {% include blog_header.liquid %}
 
   {% if page.pagination.enabled %}
     {% assign postlist = paginator.posts %}
