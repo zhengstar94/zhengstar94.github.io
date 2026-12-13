@@ -27,8 +27,4 @@ news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 ---
 
-Hi, I'm Xingxing. Welcome to my small corner on the Internet.
-
-As a `senior cloud backend engineer`, I aim to **enhance system efficiency** and **solve complex problems**. I'm also focused on **refining technical practices** and **product quality**.
-
-I envision this blog as a platform for sparking innovation and creativity through shared knowledge and discussions.
+Hi, I'm Xingxing, a backend engineer. I write about Java, databases, and the trade-offs behind distributed systems.
