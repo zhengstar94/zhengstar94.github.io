@@ -238,6 +238,10 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+html[data-theme="dark"] .profile img {
+  filter: brightness(0.9);
+}
+
 // Homepage hero: text first in the DOM; photo moves to a right column on wider screens
 
 .post-header .desc {
@@ -479,10 +483,10 @@ ul.task-list input[type="checkbox"] {
 
   .about-education {
     margin-bottom: 0.5rem;
-  }
 
-  .about-certs {
-    font-size: 0.9375rem;
+    .about-date {
+      margin-left: 0.35rem;
+    }
   }
 
   .about-contact {
@@ -491,11 +495,13 @@ ul.task-list input[type="checkbox"] {
 
     li {
       display: flex;
+      align-items: baseline;
       gap: 1rem;
       padding: 0.2rem 0;
     }
 
-    .about-meta {
+    .about-meta,
+    .about-date {
       flex: 0 0 4.5rem;
     }
   }
@@ -514,14 +520,18 @@ ul.task-list input[type="checkbox"] {
   column-gap: 0.75rem;
 }
 
-.timeline-date {
-  grid-area: date;
-  padding-top: 0.2rem;
+.timeline-date,
+.about-date {
   color: var(--global-text-color-light);
   font-family: $font-family-mono;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.timeline-date {
+  grid-area: date;
+  padding-top: 0.2rem;
 }
 
 .timeline-rail {
@@ -1610,7 +1620,7 @@ samp {
   font-family: $font-family-mono;
 }
 
-// Inline code: ink-blue (warm gold in dark) on a soft chip, no border
+// Inline code: ink-blue (soft blue in dark) on a soft chip, no border
 :not(pre) > code {
   color: var(--global-code-text-color);
   background-color: var(--global-soft-bg);
@@ -1649,7 +1659,8 @@ pre code,
 
   &:hover,
   &:focus-visible {
-    border-bottom-color: var(--global-theme-color);
+    color: var(--global-hover-color);
+    border-bottom-color: var(--global-hover-color);
     text-decoration: none;
   }
 }

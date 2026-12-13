@@ -15,7 +15,6 @@ $(document).ready(function () {
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
   });
-  $("a").removeClass("waves-effect waves-light");
 
   // wrap Markdown tables so wide ones scroll horizontally instead of overflowing the page
   // (on pretty_table pages bootstrap-table has already built its own scroll container)
