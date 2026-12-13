@@ -5,6 +5,26 @@ permalink: /about/
 description: About Xingxing Zheng, a backend software engineer in Guangzhou
 nav: true
 nav_order: 9
+core_skills:
+  "Infosys Ltd.":
+    - Java
+    - Spring Framework
+    - Kafka
+    - Redis
+    - MySQL
+    - AWS
+  "WeiNing Health Co., Ltd.":
+    - Spring
+    - Elasticsearch
+    - RabbitMQ
+  "YaMei Information Technology Co., Ltd.":
+    - Spring
+    - MyBatis
+    - MySQL
+  "GuangDianYinTong Technology Co., Ltd.":
+    - Spring
+    - Hibernate
+    - jBPM
 ---
 
 {% assign resume = site.data.resume %}
@@ -42,10 +62,21 @@ nav_order: 9
             <h3 class="timeline-title">{{ job.name }} <span class="timeline-sep">·</span> {{ job.position }}</h3>
             <p class="timeline-summary">{{ job.summary }}</p>
             {% if skill_line != '' %}
-              <ul class="skill-tags" aria-label="Skills">
-                {% assign skills = skill_line | split: ', ' %}
-                {% for skill in skills %}<li>{{ skill }}</li>{% endfor %}
-              </ul>
+              {% assign skills = skill_line | split: ', ' %}
+              {% assign allowed = page.core_skills[job.name] %}
+              {% if allowed %}
+                {% assign visible_skills = '' | split: '' %}
+                {% for s in allowed %}
+                  {% if skills contains s %}{% assign visible_skills = visible_skills | push: s %}{% endif %}
+                {% endfor %}
+              {% else %}
+                {% assign visible_skills = skills %}
+              {% endif %}
+              {% if visible_skills.size > 0 %}
+                <ul class="skill-tags" aria-label="Skills">
+                  {% for skill in visible_skills %}<li>{{ skill }}</li>{% endfor %}
+                </ul>
+              {% endif %}
             {% endif %}
           </div>
         </li>
@@ -57,17 +88,20 @@ nav_order: 9
       <p class="about-education">
         <strong>{{ school.institution }}</strong><br>
         {{ school.studyType }}, {{ school.area }}
-        <span class="about-meta">{{ school.startDate | replace: '-', '.' }} – {{ school.endDate | replace: '-', '.' }}</span>
+        <span class="about-date">{{ school.startDate | replace: '-', '.' }} – {{ school.endDate | replace: '-', '.' }}</span>
       </p>
     {% endfor %}
+
     {% if resume.certificates.size > 0 %}
-      <p class="about-certs">
-        Certifications:
+      <h2>Certifications</h2>
+      <ul class="about-contact">
         {% for cert in resume.certificates %}
-          <a href="{{ cert.url }}" rel="external nofollow noopener" target="_blank">{{ cert.name }}</a>
-          <span class="about-meta">({{ cert.issuer }}, {{ cert.date | replace: '-', '.' }})</span>{% unless forloop.last %} ·{% endunless %}
+          <li>
+            <span class="about-date">{{ cert.date | replace: '-', '.' }}</span>
+            <a href="{{ cert.url }}" rel="external nofollow noopener" target="_blank">{{ cert.name }}</a>
+          </li>
         {% endfor %}
-      </p>
+      </ul>
     {% endif %}
 
     <h2>Contact</h2>
