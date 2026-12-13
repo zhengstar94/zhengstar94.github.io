@@ -4,18 +4,28 @@ permalink: /blog/
 title: Blog
 nav: true
 nav_order: 1
+pagination:
+  enabled: true
+  collection: posts
+  permalink: /page/:num/
+  per_page: 50
+  sort_field: date
+  sort_reverse: true
+  trail:
+    before: 1 # The number of links before the current page
+    after: 3 # The number of links after the current page
 ---
 
 <div class="post">
-  {% include blog_header.liquid %}
+  {% if paginator.page == 1 %}
+    {% include blog_header.liquid %}
+  {% endif %}
 
-  {% assign postlist = '' | split: '' %}
-  {% for post in site.posts %}
-    {% assign post_year = post.date | date: '%Y' | plus: 0 %}
-    {% if post_year >= 2023 %}
-      {% assign postlist = postlist | push: post %}
-    {% endif %}
-  {% endfor %}
+  {% if page.pagination.enabled %}
+    {% assign postlist = paginator.posts %}
+  {% else %}
+    {% assign postlist = site.posts %}
+  {% endif %}
 
   {% assign posts_by_year = postlist | group_by_exp: 'post', "post.date | date: '%Y'" %}
   <div class="blog-rows">
@@ -25,10 +35,7 @@ nav_order: 1
     {% endfor %}
   </div>
 
-  <p class="blog-archive-footer">
-    Browse all {{ site.posts.size }} posts:
-    <a href="{{ '/archive_by_year/' | relative_url }}">By Year</a>
-    <span aria-hidden="true">&middot;</span>
-    <a href="{{ '/archive_by_category/' | relative_url }}">By Category</a>
-  </p>
+  {% if page.pagination.enabled %}
+    {% include pagination.liquid %}
+  {% endif %}
 </div>
