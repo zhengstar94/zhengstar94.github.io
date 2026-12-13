@@ -27,6 +27,6 @@ news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 ---
 
-Hi, I'm Xingxing, a backend engineer. Welcome to my small corner on the Internet.
+Hi, I'm Xingxing. Welcome to my small corner on the Internet.
 
 I write about Java, databases, and distributed systems. Writing helps me think through the decisions behind the code: why one approach works, where it breaks down, and what I'd try next.
