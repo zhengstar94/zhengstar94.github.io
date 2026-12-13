@@ -21,7 +21,7 @@ nav_order: 1
   <div class="blog-rows">
     {% for year in posts_by_year %}
       <h2 class="blog-year-heading">{{ year.name }}</h2>
-      {% include latest_posts.liquid posts=year.items show_category=true %}
+      {% include latest_posts.liquid posts=year.items date_format='%m-%d' %}
     {% endfor %}
   </div>
 
