@@ -13,9 +13,16 @@ lang: zh-CN
 date: "2026-09-19"
 categories:
   - "System Design"
+references:
+  - author: "Shopify Engineering"
+    title: "We replaced Redis with MySQL for inventory reservations—and it scaled"
+    year: 2026
+    url: "https://shopify.engineering/scaling-inventory-reservations"
+  - author: "37signals"
+    title: "Solid Queue"
+    url: "https://github.com/rails/solid_queue"
+reference_note: "表结构、SQL 以及幂等、对账等补充内容是本文在原文基础上的工程推演。"
 ---
-
-> 参考：Shopify Engineering，[We replaced Redis with MySQL for inventory reservations—and it scaled](https://shopify.engineering/scaling-inventory-reservations)（2026）；方案灵感来自 37signals 的 Solid Queue。表结构、SQL 和幂等、对账等补充内容是本文在原文基础上的推演。
 
 ## 介绍
 

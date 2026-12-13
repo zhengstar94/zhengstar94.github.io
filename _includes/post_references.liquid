@@ -1,0 +1,26 @@
+{% if page.references.size > 0 or page.reference_note %}
+  <section class="post-references" aria-label="References">
+    <h2 class="post-references-title">References</h2>
+    {% if page.references.size > 0 %}
+      <ol class="post-references-list">
+        {% for ref in page.references %}
+          <li>
+            <span class="post-references-index" aria-hidden="true">[{{ forloop.index }}]</span>
+            <span class="post-references-entry">
+              {%- if ref.author %}{{ ref.author }} &mdash; {% endif -%}
+              {%- if ref.url -%}
+                <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.title }}</a>
+              {%- else -%}
+                {{ ref.title }}
+              {%- endif -%}
+              {%- if ref.year %} ({{ ref.year }}){% endif -%}
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+    {% if page.reference_note %}
+      <p class="post-references-note">{{ page.reference_note }}</p>
+    {% endif %}
+  </section>
+{% endif %}
