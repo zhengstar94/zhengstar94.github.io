@@ -9,7 +9,6 @@ categories:
   - "Notes"
 ---
 
-# Solving problems from scratch
 
 ## Who can benefit from this experience sharing?
 

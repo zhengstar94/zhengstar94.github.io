@@ -10,7 +10,6 @@ categories:
 ---
 
 
-# Spring与Redis通信设计结构图
 Spring连接redis底层主要是采用了Redis集成组件包; spring-boot-starter-data-redis和commons-pool2,如下:
 
 ```xml

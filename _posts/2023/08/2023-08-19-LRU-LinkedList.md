@@ -9,7 +9,6 @@ categories:
   - "Algorithms"
 ---
 
-# LRU LinkedList
 
 ##  Concept
 Implementation of the LRU (least recently used) cache to manage a set of key-value pairs, in which up to maxSize key-value pairs are saved.

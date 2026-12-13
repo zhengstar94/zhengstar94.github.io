@@ -11,7 +11,6 @@ lang: zh
 ---
 
 
-# Spring boot
 
 ## 问题
 1. 简单介绍一下 Spring?有啥缺点?
@@ -80,7 +79,7 @@ Spring Boot starters是一系列依赖关系的集合
 ## Spring Boot的自动配置如何实现
 这个是因为@SpringBootApplication的原因，由于@SpringBootApplication看作是 @Configuration、@EnableAutoConfiguration、@ComponentScan 注解的集合
 
-```@EnableAutoConfiguration```是启动自动配置的关键
+`@EnableAutoConfiguration`是启动自动配置的关键
 
 1. ```@EnableAutoConfiguration```注解通过Spring提供的@Import注解导入```@ AutoConfigurationImportSelector ```，这个类中的getCandidateConfigurations方法会将所有自动配置类的信息以List形式返回。这些配置会被Spring容器作bean来管理。
 2. ```@Conditional``` 注解。@ConditionalOnClass(指定的类必须存在于类路径下)制定了容器必须还有其实现类。
@@ -229,7 +228,7 @@ System.out.println(webSite.getUrl());//https://javaguide.cn/
 
 
 ## Spring Boot加载配置文件的优先级
-{% include figure.liquid loading="eager" path="assets/img/2022/09/image-f2080ef5f6734df88dbde89e958dfcd2.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
+{% include figure.liquid loading="eager" path="assets/img/2021/09/image-f2080ef5f6734df88dbde89e958dfcd2.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 ## Spring Boot 如何监控系统实际运行状况
 

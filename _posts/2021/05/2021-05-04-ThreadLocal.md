@@ -34,6 +34,6 @@ ThreadLocalMap中的key为ThreadLocal的弱引用，但是value却是强引用�
 
 - 强引用
 > 也就是new出来的对象，当内存不足的时候，JVM宁愿出现OOM错误，也需要保存这个对象，并且永远不会被GC回收，当然可以手动对对象进行弱化使其可以被回收
-```object = null;```
+`object = null;`
 
 

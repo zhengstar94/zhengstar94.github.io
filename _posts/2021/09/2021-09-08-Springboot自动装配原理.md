@@ -10,7 +10,6 @@ categories:
 ---
 
 
-# Springboot自动装配原理
 
 ## pom.xml
 - spring-boot-dependencies :核心依赖在父工程中!

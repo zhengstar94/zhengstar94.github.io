@@ -60,10 +60,10 @@ categories:
 select * from tbl_dept a inner join tbl_emp b on a.id=b.deptId;
 ```
 - 查询结果
-  {% include figure.liquid loading="eager" path="assets/img/2021/03/%E5%9B%BE%E7%89%87-a80c6703e36640c890b31229f163db3b.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+  {% include figure.liquid loading="eager" path="assets/img/2021/03/图片-a80c6703e36640c890b31229f163db3b.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 
 2. 左外连接
-   {% include figure.liquid loading="eager" path="assets/img/2021/03/%E5%9B%BE%E7%89%87-d22b051cdf3c42f589d55b78fc687c98.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+   {% include figure.liquid loading="eager" path="assets/img/2021/03/图片-d22b051cdf3c42f589d55b78fc687c98.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 
 执行的sql语句以及执行的查询结果：
 
@@ -73,10 +73,10 @@ select * from tbl_dept a left join tbl_emp b on a.id=b.deptId;
 ```
 
 - 查询结果
-  {% include figure.liquid loading="eager" path="assets/img/2021/03/%E5%9B%BE%E7%89%87-63ca117826c4454d8e5b76ef425686fa.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+  {% include figure.liquid loading="eager" path="assets/img/2021/03/图片-63ca117826c4454d8e5b76ef425686fa.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 
 3. 右外连接
-   {% include figure.liquid loading="eager" path="assets/img/2021/03/%E5%9B%BE%E7%89%87-2750c7e1e5d24721a0179353e1385955.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+   {% include figure.liquid loading="eager" path="assets/img/2021/03/图片-2750c7e1e5d24721a0179353e1385955.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 
 
 执行的sql语句以及执行的查询结果：
@@ -87,5 +87,5 @@ select * from tbl_dept a right join tbl_emp b on a.id=b.deptId
 ```
 
 - 查询结果
-  {% include figure.liquid loading="eager" path="assets/img/2021/03/%E5%9B%BE%E7%89%87-aed8bfe45d024316a11eb2772a52f23b.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
+  {% include figure.liquid loading="eager" path="assets/img/2021/03/图片-aed8bfe45d024316a11eb2772a52f23b.png" class="img-fluid rounded z-depth-1" zoomable=true width="50%"%}
 

@@ -11,11 +11,11 @@ lang: zh
 ---
 
 
-# JDK1.7
-## 存储结构
+## JDK1.7
+### 存储结构
 ConcurrentHashMap由很多个segment组成，每一个segment是一个类似于HashMap的结构，所以一个HashMap的内部可以进行扩容，但是segment个数一旦初始化之后就不能饿改变，默认segment的个数为16个，相当于ConcurrentHashMap默认支持最多16个线程的并发
 
-## PUT方法
+### PUT方法
 1. 计算put的key的位置吗，获取指定位置的segment
 2. 如果segment为空，则初始化这个segment
   1. 检查计算的segment是否为null
@@ -37,17 +37,17 @@ ConcurrentHashMap由很多个segment组成，每一个segment是一个类似于H
 6. 如果插入的位置之前存在相同，替换后返回旧值，否则返回null
 
 
-## GET
+### GET
 1. 计算得到key的存放位置
 2. 遍历指定位置查找相同的key的value值
 
 
-# JDK1.8
-## 存储结构
+## JDK1.8
+### 存储结构
 不再是segment数组+HashEntry数组+链表，而是变成Node数组+链表/红黑树，当冲突链表达到一定长度，链表转为红黑树。synchronized+CAS+HashEntry+红黑树
 
 
-## PUT
+### PUT
 **采用CAS+synchronized实现并发插入或更新操作**
 
 1. 根据key计算出hashcode
@@ -58,14 +58,14 @@ ConcurrentHashMap由很多个segment组成，每一个segment是一个类似于H
 6. 如果数量大于阈值则需要转为红黑树
 
 
-## GET
+### GET
 1. 根据hash值计算位置
 2. 查找到指定位置，如果头节点就是要查找的，直接返回value
 3. 如果头节点hash值小于0，说明正在扩容或者是红黑树，直接遍历查找
 4. 如果是链表，遍历查找
 
 
-## 总结
+### 总结
 java7中的ConcurrentHashMap使用的分段锁，也就是每一个segment上同时只有一个线程可以操作，每一个segment都是一个类似HashMap数组的结构，它可以扩容，冲突则转为链表，但是segment的个数一旦初始化就不能改变
 
 java8的ConcurrentHashMap使用的synchronized锁加cas机制，结构变为Node数组+链表/红黑树，Node是一个类似于一个HashEntry的结构，它的冲突达到一定大小会转为红黑树，冲突小于一定数量又回退回链表

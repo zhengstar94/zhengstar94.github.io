@@ -10,10 +10,10 @@ categories:
 ---
 
 
-# 简介
+## 简介
 ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索引擎。它可以近乎实时的存储、检索数据；本身扩展性很好，可以扩展到上百台服务器，处理PB级别的数据。
 
-# 优缺点
+## 优缺点
 - 优点
 1. Elasticsearch是分布式的。不需要其他组件，分发是实时的，被叫做”Push replication”。
 2. Elasticsearch 完全支持 Apache Lucene 的接近实时的搜索。
@@ -26,8 +26,8 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 2. 还不够自动（不适合当前新的Index Warmup API）
 
 
-# 安装
-## 1. 下载软件
+## 安装
+### 1. 下载软件
 - [Elasticsearch 的官方地址](https://www.elastic.co/cn/)
 - [下载地址](https://www.elastic.co/cn/downloads/past-releases#elasticsearch)
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-ee67614e87c4461391e6beb9a0f61139.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
@@ -35,7 +35,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - Elasticsearch 分为 Linux 和 Windows 版本，这里先下载 Windows 版本的进行学习，后面会有用到 Linux 版的。
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-2702065f656f4997a23c5914e75568d3.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-## 2. 安装软件
+### 2. 安装软件
 - Windows 版的 Elasticsearch 的安装很简单，解压即安装完毕，解压后的 Elasticsearch 的目录结构如下
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-686274f895cf448c825011cf5cb7c18d.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
@@ -49,7 +49,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-cddb12a3151a4e21b16d85ed313c4960.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-## 3. 问题解决
+### 3. 问题解决
 1. ElasticSearch是使用java开发的，且 7.8 版本的 ES 需要 JDK 版本 1.8 以上，默认安装包带有 jdk 环境，如果系统配置 JAVA_HOME，那么使用系统默认的 JDK，如果没有配置使用自带的 JDK，一般建议使用系统配置的 JDK。
 2. 双击启动窗口闪退，通过路径访问追踪错误，如果是“空间不足”，请修改config/jvm.options 配置文件
 
@@ -62,25 +62,25 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 -Xmx1g
 ```
 
-## 4. PostMan安装
+### 4. PostMan安装
 - 在对 Elasticsearch 进行测试的过程中会使用到很多 HTTP 请求，而 HTTP 的大部分特性且仅支持 GET 和 POST 方法。所以为了能方便地进行客户端的访问，可以使用 Postman 软件。
 - Postman 是一款强大的网页调试工具，提供功能强大的 Web API 和 HTTP 请求调试。软件功能强大，界面简洁明晰、操作方便快捷，设计得很人性化。Postman 中文版能够发送任何类型的 HTTP 请求 (GET, HEAD, POST, PUT…)，不仅能够表单提交，且可以附带任意类型请求体。
 - [Postman 安装](https://www.getpostman.com)
 - [Postman 下载](https://www.getpostman.com/apps)
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-3da18181158048feaed7d12ce3051938.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-# 数据格式
+## 数据格式
 - Elasticsearch 是面向文档型数据库，一条数据在这里就是一个文档。为了方便大家理解，我们将 Elasticsearch 里存储文档数据和关系型数据库 MySQL 存储数据的概念进行一个类比。
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-57a86a68da1f42f2a78383948b1f164c.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 - ES 里的 Index 可以看做一个库，而 Types 相当于表，Documents 则相当于表的行。
 - 这里 Types 的概念已经被逐渐弱化，Elasticsearch 6.X 中，一个 index 下已经只能包含一个 type，Elasticsearch 7.X 中, Type 的概念已经被删除了。
 
-# HTTP操作
+## HTTP操作
 
-## 索引操作(Index)
+### 索引操作(Index)
 
-### 创建索引
+#### 创建索引
 - 对比关系型数据库，创建索引就等同于创建数据库在 Postman 中，向 ES 服务器发 PUT 请求 ：http://127.0.0.1:9200/shopping
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-01a484bed60e4ecfb1337d62dd98a0a6.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 - 请求后，服务器返回响应
@@ -101,7 +101,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 再发送一个相同请求进行测试
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-d957963d134c4feba673a02521d24fc1.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 查看所有的索引
+#### 查看所有的索引
 - 在 Postman 中，向 ES 服务器发 ```GET``` 请求 ：http://127.0.0.1:9200/_cat/indices?v
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-20b984266e6a44118899caabec2911e2.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 > - 这里请求路径中的_cat 表示查看的意思<br>
@@ -113,7 +113,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-216e5311f6aa4e88a41554c56d6ef632.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 查看单个索引
+#### 查看单个索引
 - 在 Postman 中，向 ES 服务器发 ```GET``` 请求 ：http://127.0.0.1:9200/shopping
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-fae9e63c9b954464b3e426a6afe608f8.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
@@ -122,7 +122,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 请求后，服务器响应结果如下
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-dd8ee136506a4c8f82b3d16d2ac9c2ac.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 删除索引
+#### 删除索引
 - 在 Postman 中，向 ES 服务器发 ```DELETE``` 请求 ：http://127.0.0.1:9200/shopping
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-88e73f3cd597487f85b4af8a769c050e.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
@@ -132,9 +132,9 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-36fe1c1eada048b882511eb65471c179.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-## 文档操作
+### 文档操作
 
-### 创建文档
+#### 创建文档
 - 索引已经创建好了，接下来我们来创建文档，并添加数据。这里的文档可以类比为关系型数据库中的表数据，添加的数据格式为 JSON 格式
 
 - 在 Postman 中，向 ES 服务器发 ```POST``` 请求 ：http://127.0.0.1:9200/shopping/phone
@@ -156,7 +156,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 
 - 此处需要注意：如果增加数据时明确数据主键，那么请求方式可以为PUT
 
-### 查看文档
+#### 查看文档
 - 查看文档时，需要指明文档的唯一性标识，类似于 MySQL 中数据的主键查询
 - 在 Postman 中，向 ES 服务器发 ```GET``` 请求 ：http://127.0.0.1:9200/shopping/phone/1
 
@@ -165,7 +165,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 查询成功后，服务器响应结果：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-4a3ba0cad8cf40d283cea5d9e0f7af79.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 修改文档
+#### 修改文档
 - 和新增文档一样，输入相同的 URL 地址请求，如果请求体变化，会将原有的数据内容覆盖
 
 - 在 Postman 中，向 ES 服务器发 ```POST``` 请求 ：http://127.0.0.1:9200/shopping/phone/1
@@ -184,7 +184,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 修改成功后，服务器响应结果：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-8e2a888b3ce54ff688aa424204a3107f.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 修改字段
+#### 修改字段
 - 修改数据时，也可以只修改某一给条数据的局部信息
 
 - 在 Postman 中，向 ES 服务器发 POST 请求 ：http://127.0.0.1:9200/shopping/_update/1
@@ -197,7 +197,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-da2c826e1f3f452e90ae9658d9102e38.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-### 按照编号删除文档
+#### 按照编号删除文档
 - 删除一个文档不会立即从磁盘上移除，它只是被标记成已删除（逻辑删除）。
 
 - 在 Postman 中，向 ES 服务器发 ```DELETE``` 请求 ：http://127.0.0.1:9200/shopping/phone/1
@@ -212,7 +212,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 如果删除一个不存在的文档
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-789bce4b84ec4c108fb30595e9ff17c3.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 条件删除文档
+#### 条件删除文档
 - 一般删除数据都是根据文档的唯一性标识进行删除，实际操作时，也可以根据条件对多条数据进行删除
 
 - 首先分别增加多条数据:
@@ -224,11 +224,11 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 删除成功后，服务器响应结果
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-547f77d276f14aa4be640e868be88cd7.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-## 映射操作
+### 映射操作
 - 有了索引库，等于有了数据库中的 database。
 - 接下来就需要建索引库(index)中的映射了，类似于数据库(database)中的表结构(table)。创建数据库表需要设置字段名称，类型，长度，约束等；索引库也一样，需要知道这个类型下有哪些字段，每个字段有哪些约束信息，这就叫做映射(mapping)
 
-### 创建映射
+#### 创建映射
 在 Postman 中，向 ES 服务器发 ```PUT``` 请求 ：http://127.0.0.1:9200/student/_mapping
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-1ed994aadffe4be18a6c2597e70679c9.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
@@ -274,7 +274,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
     - 原始的文本会存储在_source 里面，默认情况下其他提取出来的字段都不是独立存储的，是从_source 里面提取出来的。当然你也可以独立的存储某个字段，只要设置"store": true 即可，获取独立存储的字段要比从_source 中解析快得多，但是也会占用更多的空间，所以要根据实际业务需求来设置。
 > - analyzer：分词器，这里的 ik_max_word 即使用 ik 分词器,后面会有专门的章节学习
 
-### 查看映射
+#### 查看映射
 - 在 Postman 中，向 ES 服务器发 ```GET``` 请求 ：http://127.0.0.1:9200/shopping/_mapping
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-1e51ee10d2654a6cbebc75fd849e7b99.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
@@ -282,14 +282,14 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-6ba19f24b10648b385318b87b0f8791c.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-### 索引映射关联
+#### 索引映射关联
 - 在 Postman 中，向 ES 服务器发 PUT 请求 ：http://127.0.0.1:9200/student1
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-f443e3d54ea34007aa59f491795d9b2f.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 - 服务器响应结果如下
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-16c2bc1bca0b42eb82056519314bd86b.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-## 高级查询
+### 高级查询
 - Elasticsearch 提供了基于 JSON 提供完整的查询 DSL 来定义查询
 
 - 定义数据 :
@@ -332,7 +332,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 }
 ```
 
-### 查询所有文档
+#### 查询所有文档
 -  在 Postman 中，向 ES 服务器发 ```GET``` 请求 ：http://127.0.0.1:9200/student/_search
 -
 ```json
@@ -349,7 +349,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 服务器响应结果如下：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-de0d8340e6934a3397820fbb19162515.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 匹配查询
+#### 匹配查询
 - match 匹配类型查询，会把查询条件进行分词，然后进行查询，多个词条之间是 or 的关系
 
 - 在 Postman 中，向 ES 服务器发 GET 请求 ：http://127.0.0.1:9200/student/_search
@@ -367,7 +367,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 服务器响应结果为：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-d84d586ffe614c3389c1cd789cd59f2c.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 字段匹配查询
+#### 字段匹配查询
 - multi_match 与 match 类似，不同的是它可以在多个字段中查询。
 
 - 在 Postman 中，向 ES 服务器发 GET 请求 ：http://127.0.0.1:9200/student/_search
@@ -386,7 +386,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 服务器响应结果
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-fa5e6f7f50364309abb8177cd39ed432.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 关键字精确查询
+#### 关键字精确查询
 - term 查询，精确的关键词匹配查询，不对查询条件进行分词。
 
 - 在 Postman 中，向 ES 服务器发 GET 请求 ：http://127.0.0.1:9200/student/_search
@@ -406,7 +406,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 服务器响应结果
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-45991c2df50d45e1bc7bf3ece03b258a.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 多关键字精确查询
+#### 多关键字精确查询
 - terms 查询和 term 查询一样，但它允许你指定多值进行匹配。
 
 - 如果这个字段包含了指定值中的任何一个值，那么这个文档满足条件，类似于 mysql 的 in
@@ -426,7 +426,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 结果为：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-67fa105dad8b4ae7bac016feff545a19.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 指定查询字段
+#### 指定查询字段
 -  默认情况下，Elasticsearch 在搜索的结果中，会把文档中保存在_source 的所有字段都返回。
 
 - 如果我们只想获取其中的部分字段，我们可以添加_source 的过滤
@@ -447,7 +447,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 返回的结果
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-993930b554a3465f85ce5cdae95f5c55.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 过滤字段
+#### 过滤字段
 - 如何指定不显示那些字段
 
 - 在 Postman 中，向 ES 服务器发 GET 请求 ：http://127.0.0.1:9200/student/_search
@@ -473,7 +473,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-5231c51ea38c4dcd9a11d0a6514752e4.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 组合查询
+#### 组合查询
 - 通过 bool 关键字，将查询条件进行组合，其中：
 > - must: 必须
 > - must_not: 必须不
@@ -515,7 +515,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 结果为
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-3657a6e1ec814531bf5dbfe03abb3a26.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 范围查询
+#### 范围查询
 - range 查询找出那些落在指定区间内的数字或者时间。range 查询允许以下字符
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-f45d9cd2f8d34f37b420579b30732336.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
@@ -537,7 +537,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 结果为：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-bed45690af9b4e188fe19ef26a857b55.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 模糊查询
+#### 模糊查询
 - 返回包含与搜索字词相似的字词的文档。
 
 - 编辑距离是将一个术语转换为另一个术语所需的一个字符更改的次数。这些更改可以包括：
@@ -568,7 +568,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 结果为
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-f9a65dd8c6124b7185fe572db3b2000c.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 字段排序
+#### 字段排序
 - sort 可以让我们按照不同的字段进行排序，并且通过 order 指定排序的方式。desc 降序，asc 升序。
 
 - 在 Postman 中，向 ES 服务器发 GET 请求 ：http://127.0.0.1:9200/student/_search
@@ -598,7 +598,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 结果为：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-f96e95fa7edd4bee8b34131f4d6537c8.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 高亮查询
+#### 高亮查询
 - Elasticsearch 可以对查询内容中的关键字部分，进行标签和样式(高亮)的设置。
 
 - 在使用 match 查询的同时，加上一个 highlight 属性：
@@ -632,7 +632,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-ec589fad3dbf4647a9750c1ef723730b.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-### 分页查询
+#### 分页查询
 - from：当前页的起始索引，默认从 0 开始。
 
 - size：每页显示多少条
@@ -663,7 +663,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 - 结果为：
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-26e3aeb97a9c480ba0897d0685ecff3c.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 聚合查询
+#### 聚合查询
 - 聚合允许使用者对 es 文档进行统计分析，类似与关系型数据库中的 group by，当然还有很
   多其他的聚合，例如取最大值、平均值等等。
 
@@ -686,10 +686,10 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 
 
 
-## JAVA API操作
+### JAVA API操作
 - Elasticsearch 软件是由 Java 语言开发的，所以也可以通过 Java API 的方式对 Elasticsearch服务进行访问
 
-### 搭建环境
+#### 搭建环境
 1. 在 IDEA 中创建一个 Maven 依赖
 2. 修改 Pom.xml
 
@@ -731,7 +731,7 @@ ElasticSearch，简称ES，是一个开源的高扩展的分布式全文搜索�
 </dependencies>
 ```
 
-### 创建客户端对象
+#### 创建客户端对象
 - 新建一个类，并编写代码
 
 ```java
@@ -751,7 +751,7 @@ public class ESTest_Client {
 - 启动测试
   控制台没有报错就表示连接成功
 
-### 索引操作
+#### 索引操作
 - ES 服务器正常启动后，可以通过 Java API 客户端对象对 ES 索引进行操作
 
 1.创建索引
@@ -806,7 +806,7 @@ public class ESTest_Index_Create {
 ```
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-585c2d4f8b314d13bff0bf9901ab5b35.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-### 文档操作
+#### 文档操作
 - 创建数据模型
 
 ```java
@@ -934,7 +934,7 @@ public class User {
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-5e1d75dd715849bcb739a5c180744e58.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-### 高级查询
+#### 高级查询
 1.查询所有索引数据
 
 ```java

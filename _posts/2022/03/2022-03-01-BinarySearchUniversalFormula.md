@@ -9,7 +9,6 @@ categories:
   - "Algorithms"
 ---
 
-# Binary Search(Universal Formula)
 
 ## Pattern 1: Basic template
 

@@ -9,7 +9,6 @@ categories:
   - "Algorithms"
 ---
 
-# In-Depth Understanding of Implementation and Optimization in Union-Find
 
 ## Introduction
 

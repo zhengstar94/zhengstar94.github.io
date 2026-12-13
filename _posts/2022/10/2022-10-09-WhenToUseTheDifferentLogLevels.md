@@ -9,7 +9,6 @@ categories:
   - "Notes"
 ---
 
-# When to use the different log levels
 
 ## There are different ways to log messages, in order of fatality:
 

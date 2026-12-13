@@ -9,9 +9,9 @@ categories:
   - "Algorithms"
 ---
 
-# Reverse Linked List
+## Reverse Linked List
 
-## Solution (Traverse the linked list, pointing the next of each node to the previous node)
+### Solution (Traverse the linked list, pointing the next of each node to the previous node)
 
 1. Save the next of the current node, `next = curr.next`
 2. Point the next of the current node to the previous node, `curr.next = prev`
@@ -19,7 +19,7 @@ categories:
 4. Move the current pointer back to `curr = next`
 
 
-## Step
+### Step
 
 1.**Initial list and pre node**
 
@@ -64,7 +64,7 @@ categories:
    {% include figure.liquid loading="eager" path="assets/img/2023/08/21.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-## Code
+### Code
 
 ```java
 package LinkedLists;
@@ -103,9 +103,9 @@ public class ReverseLinkedList {
 }
 ```
 
-# Reverse Linked List II
+## Reverse Linked List II
 
-## Solution (Iterate and insert the following node of curr to the position after pre)
+### Solution (Iterate and insert the following node of curr to the position after pre)
 
 1. Save the next node of the current node, `ListNode next = curr.next`
 2. Let the next pointer of the current node point to the node pointed by next's next pointer. `curr.next = next.next;`
@@ -113,7 +113,7 @@ public class ReverseLinkedList {
 4. Move the `next` pointer to the position after the pre pointer, by setting the `next` pointer of the pre poniter to the `next` pointer. `pre.next = next;`
 
 
-## Step
+### Step
 
 1.**Initial List and Pre(head) Node**
 
@@ -174,7 +174,7 @@ public class ReverseLinkedList {
 {% include figure.liquid loading="eager" path="assets/img/2025/09/11.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-## Code
+### Code
 
 ```java
 package LinkedLists;

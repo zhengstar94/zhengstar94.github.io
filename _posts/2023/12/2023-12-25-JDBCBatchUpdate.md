@@ -11,7 +11,6 @@ categories:
   - "Notes"
 ---
 
-# Optimizing Large-scale Data Migration from SQL Server to MySQL with JDBC
 
 ## Migration Challenge: Transferring 2 Million Records from SQL Server to MySQL
 

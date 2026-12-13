@@ -7,7 +7,6 @@ mermaid:
     enabled: true
     zoomable: true
 giscus_comments: true
-layout: post
 title: "Twitter: Timeline Generation"
 date: "2025-07-31"
 categories: 
