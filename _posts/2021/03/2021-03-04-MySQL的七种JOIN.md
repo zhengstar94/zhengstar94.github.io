@@ -6,7 +6,7 @@ layout: post
 title: "MySQL的七种JOIN"
 date: "2021-03-04"
 categories: 
-  - "Backend MYSQL"
+  - "MySQL"
 ---
 
 

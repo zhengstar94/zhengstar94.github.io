@@ -27,8 +27,12 @@ pagination:
   {% else %}
     {% assign postlist = site.posts %}
   {% endif %}
+  {% assign posts_by_year = postlist | group_by_exp: 'post', "post.date | date: '%Y'" %}
   <div class="blog-rows">
-    {% include latest_posts.liquid posts=postlist %}
+    {% for year in posts_by_year %}
+      <h2 class="blog-year-heading">{{ year.name }}</h2>
+      {% include latest_posts.liquid posts=year.items show_category=true %}
+    {% endfor %}
   </div>
 
 {% if page.pagination.enabled %}

@@ -6,7 +6,7 @@ layout: post
 title: "Zookeeper实现分布式锁"
 date: "2022-02-05"
 categories: 
-  - "分布式"
+  - "System Design"
 ---
 
 

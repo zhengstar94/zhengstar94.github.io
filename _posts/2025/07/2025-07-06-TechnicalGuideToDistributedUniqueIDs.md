@@ -7,7 +7,7 @@ title: "Technical Guide to Distributed Unique IDs"
 description: "From UUID to Snowflake, Leaf and UidGenerator: trade-offs and clock-skew pitfalls in generating globally unique IDs."
 date: "2025-07-06"
 categories: 
-  - "System Design Other"
+  - "System Design"
 ---
 
 

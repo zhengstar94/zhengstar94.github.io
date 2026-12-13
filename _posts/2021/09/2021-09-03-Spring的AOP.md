@@ -6,7 +6,7 @@ layout: post
 title: "Spring的AOP"
 date: "2021-09-03"
 categories: 
-  - "Backend Spring"
+  - "Spring"
 ---
 
 

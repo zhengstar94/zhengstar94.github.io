@@ -6,7 +6,8 @@ layout: post
 title: "ReentrantLock"
 date: "2021-05-07"
 categories: 
-  - "Backend Thread"
+  - "Concurrency"
+lang: zh
 ---
 
 

@@ -7,7 +7,7 @@ title: "链表 - 反转 / 合并 / 快慢指针 / 找交点"
 date: "2025-09-24"
 pretty_table: true
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 giscus_comments: true
 ---
 

@@ -6,7 +6,7 @@ layout: post
 title: "Java8Stream流递归树遍历"
 date: "2021-01-03"
 categories: 
-  - "Backend Base"
+  - "Backend"
 ---
 
 > 可能平常会遇到一些需求，比如构建菜单，构建树形结构，数据库一般就使用父id来表示，为了降低数据库的查询压力，我们可以使用Java8中的Stream流一次性把数据查出来，然后通过流式处理，我们一起来看看，代码实现为了实现简单，就模拟查看数据库所有数据到List里面。

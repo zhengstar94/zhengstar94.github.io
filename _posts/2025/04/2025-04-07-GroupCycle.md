@@ -6,7 +6,7 @@ layout: post
 title: "Group cycle"
 date: "2025-04-07"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 giscus_comments: true
 ---
 

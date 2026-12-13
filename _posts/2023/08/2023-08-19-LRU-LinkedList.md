@@ -6,7 +6,7 @@ layout: post
 title: "LRU LinkedList"
 date: "2023-08-19"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 # LRU LinkedList

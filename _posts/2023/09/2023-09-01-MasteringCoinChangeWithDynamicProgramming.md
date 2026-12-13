@@ -6,7 +6,7 @@ layout: post
 title: "Mastering Coin Change with Dynamic Programming"
 date: "2023-09-01"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 # Mastering Coin Change with Dynamic Programming

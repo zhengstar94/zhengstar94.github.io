@@ -7,7 +7,7 @@ title: "双指针 - 左右指针"
 date: "2025-09-06"
 pretty_table: true
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 giscus_comments: true
 ---
 

@@ -2,7 +2,7 @@
 toc:
     sidebar: left
 layout: post
-title: Design YouTube
+title: YouTube
 pretty_table: true
 mermaid:
     enabled: true

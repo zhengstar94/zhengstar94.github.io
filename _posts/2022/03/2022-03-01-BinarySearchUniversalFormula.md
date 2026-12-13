@@ -6,7 +6,7 @@ layout: post
 title: "Binary Search Universal Formula"
 date: "2022-03-01"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 # Binary Search(Universal Formula)

@@ -6,7 +6,7 @@ layout: post
 title: "ElasticSearch概念"
 date: "2021-01-02"
 categories: 
-  - "Backend ElasticSearch"
+  - "Backend"
 ---
 
 # 核心概念

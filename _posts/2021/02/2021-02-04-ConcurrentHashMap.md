@@ -6,7 +6,8 @@ layout: post
 title: "ConcurrentHashMap"
 date: "2021-02-04"
 categories: 
-  - "Backend Collection"
+  - "Backend"
+lang: zh
 ---
 
 

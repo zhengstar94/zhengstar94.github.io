@@ -6,7 +6,7 @@ layout: post
 title: "ArrayList与LinkedList"
 date: "2021-02-01"
 categories: 
-  - "Backend Collection"
+  - "Backend"
 ---
 
 ## ArrayList

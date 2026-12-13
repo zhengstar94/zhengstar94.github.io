@@ -7,7 +7,7 @@ title: "Algorithm of Rate Limiter"
 description: "Five rate-limiting algorithms, from token bucket to sliding window, compared and implemented in Java."
 date: "2025-07-01"
 categories: 
-  - "System Design Other"
+  - "System Design"
 ---
 
 
@@ -514,4 +514,8 @@ for (int i = 0; i < 15; i++) {
     - Use Redis for distributed environments (e.g., Token Bucket, Fixed Window).
     - Test under high concurrency to validate rate-limiting effectiveness.
     - Monitor request rates and adjust parameters dynamically.
+
+## Related
+
+- [Rate Limiter — System Design Case Study](/projects/1_1_project/)
 

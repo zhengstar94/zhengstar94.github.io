@@ -45,6 +45,11 @@ core_skills:
       {% for job in resume.work %}
         {% assign start = job.startDate | replace: '-', '.' %}
         {% assign finish = job.endDate | default: 'Present' | replace: '-', '.' %}
+        {% if job.endDate == 'Present' %}
+          {% assign year_label = 'Present' %}
+        {% else %}
+          {% assign year_label = job.startDate | slice: 0, 4 %}
+        {% endif %}
         {% assign skill_line = '' %}
         {% for item in job.highlights %}
           {% assign skill_prefix = item | slice: 0, 7 %}
@@ -56,7 +61,10 @@ core_skills:
           {% assign skill_line = skill_line | slice: 0, skill_size %}
         {% endif %}
         <li class="timeline-item{% if job.endDate == 'Present' %} is-current{% endif %}">
-          <span class="timeline-date">{{ start }} – {{ finish }}</span>
+          <div class="timeline-date">
+            <span class="timeline-year">{{ year_label }}</span>
+            <span class="timeline-period">{{ start }} – {{ finish }}</span>
+          </div>
           <span class="timeline-rail" aria-hidden="true"><span class="timeline-dot"></span></span>
           <div class="timeline-body">
             <h3 class="timeline-title">{{ job.name }} <span class="timeline-sep">·</span> {{ job.position }}</h3>

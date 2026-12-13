@@ -8,7 +8,7 @@ description: "Why JPA saveAll stalls on large imports, and how native SQL and JD
 date: "2023-12-25"
 pretty_table: true
 categories: 
-  - "Work"
+  - "Notes"
 ---
 
 # Optimizing Large-scale Data Migration from SQL Server to MySQL with JDBC

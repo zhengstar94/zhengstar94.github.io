@@ -6,7 +6,7 @@ layout: post
 title: "Spring与Redis通信设计结构图"
 date: "2021-09-10"
 categories: 
-  - "Backend Spring"
+  - "Spring"
 ---
 
 

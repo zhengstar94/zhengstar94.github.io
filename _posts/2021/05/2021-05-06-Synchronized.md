@@ -6,7 +6,8 @@ layout: post
 title: "Synchronized"
 date: "2021-05-06"
 categories: 
-  - "Backend Thread"
+  - "Concurrency"
+lang: zh
 ---
 
 

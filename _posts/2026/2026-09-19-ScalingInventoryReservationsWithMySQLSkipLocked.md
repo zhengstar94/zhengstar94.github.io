@@ -12,7 +12,7 @@ description: "Shopify's production move to MySQL SKIP LOCKED with a bounded row 
 lang: zh-CN
 date: "2026-09-19"
 categories:
-  - "System Design Other"
+  - "System Design"
 ---
 
 > 参考：Shopify Engineering，[We replaced Redis with MySQL for inventory reservations—and it scaled](https://shopify.engineering/scaling-inventory-reservations)（2026）；方案灵感来自 37signals 的 Solid Queue。表结构、SQL 和幂等、对账等补充内容是本文在原文基础上的推演。

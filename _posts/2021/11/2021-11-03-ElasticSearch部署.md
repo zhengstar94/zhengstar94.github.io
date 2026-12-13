@@ -6,7 +6,7 @@ layout: post
 title: "ElasticSearch部署"
 date: "2021-11-03"
 categories: 
-  - "Backend ElasticSearch"
+  - "Backend"
 ---
 
 # 1. Windows集群

@@ -23,10 +23,15 @@ h6 {
   font-weight: 400;
 }
 
-// Large page titles: regular weight, default tracking
+// Large page titles: regular weight, fluid size on small viewports
 .post-header .post-title,
 .header-bar h1 {
   font-weight: 400;
+}
+
+.post-header .post-title {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  line-height: 1.25;
 }
 
 strong,
@@ -371,6 +376,21 @@ html[data-theme="dark"] .profile img {
   }
 }
 
+.blog-year-heading {
+  margin: 2rem 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+  font-family: $font-family-mono;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
 .post-rows {
   list-style: none;
   margin: 0;
@@ -396,6 +416,21 @@ html[data-theme="dark"] .profile img {
   }
 }
 
+.post-row-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.post-row-cat {
+  color: var(--global-text-color-light);
+  font-size: 0.75rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
 .post-row-date,
 .post-row-time {
   color: var(--global-text-color-light);
@@ -408,6 +443,21 @@ html[data-theme="dark"] .profile img {
 .post-row-title {
   font-weight: 400;
   line-height: 1.5;
+}
+
+.lang-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 3px;
+  color: var(--global-text-color-light);
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  vertical-align: 0.08em;
 }
 
 // scanning aid: while one row is hovered or focused, the others fade back
@@ -441,7 +491,7 @@ html[data-theme="dark"] .profile img {
     grid-area: date;
   }
 
-  .post-row-time {
+  .post-row-meta {
     grid-area: time;
   }
 
@@ -520,7 +570,7 @@ html[data-theme="dark"] .profile img {
   column-gap: 0.75rem;
 }
 
-.timeline-date,
+.timeline-period,
 .about-date {
   color: var(--global-text-color-light);
   font-family: $font-family-mono;
@@ -531,7 +581,23 @@ html[data-theme="dark"] .profile img {
 
 .timeline-date {
   grid-area: date;
-  padding-top: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.timeline-year {
+  color: var(--global-text-color);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-period {
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 
 .timeline-rail {
@@ -552,17 +618,17 @@ html[data-theme="dark"] .profile img {
 }
 
 .timeline-item:first-child .timeline-rail::before {
-  top: 0.55rem;
+  top: 0.72rem;
 }
 
 .timeline-item:last-child .timeline-rail::before {
   bottom: auto;
-  height: 0.55rem;
+  height: 0.72rem;
 }
 
 .timeline-dot {
   position: absolute;
-  top: 0.55rem;
+  top: 0.72rem;
   left: 50%;
   width: 9px;
   height: 9px;
@@ -631,6 +697,17 @@ html[data-theme="dark"] .profile img {
 
   .timeline-rail {
     grid-row: 1 / span 2;
+  }
+
+  .timeline-date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-year {
+    font-size: 1rem;
   }
 }
 
@@ -1223,11 +1300,21 @@ button.chip {
       flex: 0 0 auto;
       min-width: 4.5rem;
       color: var(--global-text-color-light);
-      font-size: 0.875rem;
+      font-family: $font-family-mono;
+      font-size: 0.8125rem;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
   }
+}
+
+.archive .table th {
+  font-family: $font-family-mono;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
 }
 
 .post-title {
@@ -1677,9 +1764,29 @@ html.transition *:after {
 // Extra Markdown style (post Customization)
 .post {
   .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
     color: var(--global-text-color-light);
     font-size: 0.875rem;
-    margin-bottom: 0;
+    margin-bottom: 1.5rem;
+
+    time {
+      font-family: $font-family-mono;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--global-text-color-light);
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--global-theme-color);
+      }
+    }
   }
 
   .post-tags {

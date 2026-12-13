@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Python
+title: Playground
 permalink: /python/
-description: Small Python learning exercises
+description: Small Python learning exercises and side experiments
 nav: false
 ---
 
 <div class="post projects">
   <header class="post-header">
-    <h1 class="post-title">Python</h1>
+    <h1 class="post-title">Playground</h1>
     <p class="post-description">Small Python learning exercises: Tkinter apps, Turtle games and REST API scripts.</p>
   </header>
 

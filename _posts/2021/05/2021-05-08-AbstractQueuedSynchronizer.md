@@ -6,7 +6,8 @@ layout: post
 title: "AbstractQueuedSynchronizer"
 date: "2021-05-08"
 categories: 
-  - "Backend Thread"
+  - "Concurrency"
+lang: zh
 ---
 
 

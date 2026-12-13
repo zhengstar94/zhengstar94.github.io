@@ -6,7 +6,7 @@ layout: post
 title: "When to use the different log levels"
 date: "2022-10-09"
 categories: 
-  - "Work"
+  - "Notes"
 ---
 
 # When to use the different log levels

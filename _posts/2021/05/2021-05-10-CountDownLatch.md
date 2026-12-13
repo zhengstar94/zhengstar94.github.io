@@ -6,7 +6,8 @@ layout: post
 title: "CountDownLatch"
 date: "2021-05-10"
 categories: 
-  - "Backend Thread"
+  - "Concurrency"
+lang: zh
 ---
 
 

@@ -6,7 +6,7 @@ layout: post
 title: "Prefix Sum"
 date: "2023-08-26"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 

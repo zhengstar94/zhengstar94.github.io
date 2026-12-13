@@ -8,7 +8,7 @@ nav: false
 
 <div class="post projects">
   <header class="post-header">
-    <h1 class="post-title">System Design Case Studies</h1>
+    <h1 class="post-title">System Design</h1>
     <p class="post-description">Design write-ups for common large-scale systems: requirements, estimates, architecture and trade-offs. These are case studies, not production systems.</p>
   </header>
 

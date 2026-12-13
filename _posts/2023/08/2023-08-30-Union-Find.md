@@ -6,7 +6,7 @@ layout: post
 title: "Union-Find"
 date: "2023-08-30"
 categories: 
-  - "Data Structure"
+  - "Algorithms"
 ---
 
 # In-Depth Understanding of Implementation and Optimization in Union-Find

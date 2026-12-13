@@ -2,7 +2,7 @@
 toc:
     sidebar: left
 layout: post
-title: Design Notification
+title: Notification
 pretty_table: true
 mermaid:
     enabled: true
