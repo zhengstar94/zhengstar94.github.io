@@ -14,7 +14,7 @@ children:
   - title: System Design
     permalink: /projects/
     category: SystemDesign
-  - title: Python
+  - title: Playground
     permalink: /python/
     category: Python
 ---
