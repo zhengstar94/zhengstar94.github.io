@@ -4,7 +4,7 @@
     <li>
       <a class="post-row" href="{% if post.redirect contains '://' %}{{ post.redirect }}{% elsif post.redirect %}{{ post.redirect | relative_url }}{% else %}{{ post.url | relative_url }}{% endif %}">
         <time class="post-row-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-        <span class="post-row-title">{{ post.title }}{% if post.lang contains 'zh' %}<span class="lang-badge" aria-label="Chinese">ZH</span>{% endif %}</span>
+        <span class="post-row-title"><span class="post-row-title-text" title="{{ post.title | escape }}">{{ post.title }}</span>{% if post.lang contains 'zh' %}<span class="lang-badge" aria-label="Chinese">ZH</span>{% endif %}</span>
         <span class="post-row-meta">
           {% if include.show_category and post.categories.size > 0 %}<span class="post-row-cat">{{ post.categories.first }}</span>{% endif %}
           <span class="post-row-time">{% include read_time.liquid content=post.content %}</span>
