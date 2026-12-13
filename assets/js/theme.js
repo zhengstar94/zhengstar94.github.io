@@ -29,11 +29,13 @@ let syncThemeToggle = (theme) => {
 let applyTheme = () => {
   let theme = determineComputedTheme();
 
-  transTheme();
+  document.documentElement.setAttribute("data-theme", theme);
+  syncThemeToggle(theme);
+
   setGiscusTheme(theme);
   setSearchTheme(theme);
 
-  // Re-render mermaid diagrams using the shared renderer when present
+  // Re-render mermaid diagrams after the new theme paints
   if (typeof window.renderMermaidDiagrams === "function") {
     setMermaidTheme(theme);
   }
@@ -52,9 +54,6 @@ let applyTheme = () => {
   if (typeof vegaEmbed !== "undefined") {
     setVegaLiteTheme(theme);
   }
-
-  document.documentElement.setAttribute("data-theme", theme);
-  syncThemeToggle(theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -101,10 +100,26 @@ let setGiscusTheme = (theme) => {
   });
 };
 
+let mermaidThemeRaf = null;
+let mermaidThemeTimer = null;
+
 let setMermaidTheme = (theme) => {
-  if (typeof window.renderMermaidDiagrams === "function") {
-    window.renderMermaidDiagrams(theme);
+  if (typeof window.renderMermaidDiagrams !== "function") return;
+  if (mermaidThemeRaf) {
+    cancelAnimationFrame(mermaidThemeRaf);
+    mermaidThemeRaf = null;
   }
+  if (mermaidThemeTimer) {
+    clearTimeout(mermaidThemeTimer);
+    mermaidThemeTimer = null;
+  }
+  mermaidThemeRaf = requestAnimationFrame(() => {
+    mermaidThemeRaf = null;
+    mermaidThemeTimer = setTimeout(() => {
+      mermaidThemeTimer = null;
+      window.renderMermaidDiagrams(theme);
+    }, 0);
+  });
 };
 
 let setDiff2htmlTheme = (theme) => {
@@ -156,13 +171,6 @@ let setSearchTheme = (theme) => {
   } else {
     ninjaKeys.classList.remove("dark");
   }
-};
-
-let transTheme = () => {
-  document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
-    document.documentElement.classList.remove("transition");
-  }, 500);
 };
 
 // The stored choice: "light", "dark", or null when the visitor has not picked one (follow the OS).

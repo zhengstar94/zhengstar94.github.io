@@ -114,6 +114,10 @@
             }
             revealFallback(backup, mermaidEl);
           }
+
+          // Yield between diagrams so long posts stay responsive during theme toggles
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          if (gen !== mermaidRenderGen) return;
         }
       };
 
