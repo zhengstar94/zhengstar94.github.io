@@ -31,7 +31,7 @@
 {% elsif page.title == null or page.title == '' %}
   {% capture full_title %}{{ page.date | date: '%Y' }} | {{ title }}{% endcapture %}
 {% else %}
-  {% capture full_title %}{{ page.title }} | {{ title }}{% endcapture %}
+  {% capture full_title %}{{ page.title | replace: ' - page ', ' · Page ' }} | {{ title }}{% endcapture %}
 {% endif %}
 {% assign full_title = full_title | strip %}
 {% comment %} Description: page.description > start of content before the first code block (>40 chars) > site.description {% endcomment %}
