@@ -7,6 +7,7 @@ title: "ThreadLocal"
 date: "2021-05-04"
 categories: 
   - "Concurrency"
+lang: zh
 ---
 
 ## 简介

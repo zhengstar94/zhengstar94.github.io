@@ -7,6 +7,7 @@ title: "RedisCluster"
 date: "2021-04-06"
 categories: 
   - "Redis"
+lang: zh
 ---
 
 
