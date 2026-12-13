@@ -762,6 +762,6 @@ graph TD
 
 ## Related
 
-- [Detailed System Design of Twitter Timeline Generation](/blog/2025/DetailedSystemDesignOfTwitterTimelineGeneration/)
-- [Twitter Database Read/Write and Sharding System Design](/blog/2025/TwitterDatabaseReadAndWriteAndShardingSystemDesignDetailedGuide/)
-- [Twitter Notification and Real-Time Push System Design](/blog/2025/TwitterNotificationAndReal-TimePushSystemDesignDetailedGuide/)
+- [Twitter: Timeline Generation](/blog/2025/DetailedSystemDesignOfTwitterTimelineGeneration/)
+- [Twitter: Database Sharding](/blog/2025/TwitterDatabaseReadAndWriteAndShardingSystemDesignDetailedGuide/)
+- [Twitter: Notifications & Real-time Push](/blog/2025/TwitterNotificationAndReal-TimePushSystemDesignDetailedGuide/)

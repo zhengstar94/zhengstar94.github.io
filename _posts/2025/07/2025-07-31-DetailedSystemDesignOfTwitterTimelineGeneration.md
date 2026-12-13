@@ -8,7 +8,7 @@ mermaid:
     zoomable: true
 giscus_comments: true
 layout: post
-title: "Detailed System Design of Twitter Timeline Generation"
+title: "Twitter: Timeline Generation"
 date: "2025-07-31"
 categories: 
   - "System Design"

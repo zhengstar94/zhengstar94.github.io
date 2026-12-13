@@ -8,7 +8,7 @@ mermaid:
     zoomable: true
 giscus_comments: true
 layout: post
-title: "Twitter Database Read and Write and Sharding System Design Detailed Guide"
+title: "Twitter: Database Sharding"
 date: "2025-08-01"
 categories: 
   - "System Design"
