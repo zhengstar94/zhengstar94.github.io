@@ -7,7 +7,6 @@ mermaid:
     enabled: true
     zoomable: true
 giscus_comments: true
-layout: post
 title: "Twitter: Notifications & Real-time Push"
 date: "2025-08-01"
 categories: 

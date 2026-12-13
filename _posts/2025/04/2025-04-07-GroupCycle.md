@@ -7,7 +7,7 @@ title: "Grouped Loop Pattern in Algorithms"
 date: "2025-04-07"
 categories: 
   - "Algorithms"
-giscus_comments: true
+
 ---
 
 ## Group cycle
