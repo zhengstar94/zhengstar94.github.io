@@ -23,10 +23,15 @@ h6 {
   font-weight: 400;
 }
 
-// Large page titles: regular weight, default tracking
+// Large page titles: regular weight, fluid size on small viewports
 .post-header .post-title,
 .header-bar h1 {
   font-weight: 400;
+}
+
+.post-header .post-title {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  line-height: 1.25;
 }
 
 strong,
@@ -1714,9 +1719,29 @@ html.transition *:after {
 // Extra Markdown style (post Customization)
 .post {
   .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
     color: var(--global-text-color-light);
     font-size: 0.875rem;
-    margin-bottom: 0;
+    margin-bottom: 1.5rem;
+
+    time {
+      font-family: $font-family-mono;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--global-text-color-light);
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--global-theme-color);
+      }
+    }
   }
 
   .post-tags {
