@@ -45,11 +45,7 @@ core_skills:
       {% for job in resume.work %}
         {% assign start = job.startDate | replace: '-', '.' %}
         {% assign finish = job.endDate | default: 'Present' | replace: '-', '.' %}
-        {% if job.endDate == 'Present' %}
-          {% assign year_label = 'Present' %}
-        {% else %}
-          {% assign year_label = job.startDate | slice: 0, 4 %}
-        {% endif %}
+        {% assign year_label = job.startDate | slice: 0, 4 %}
         {% assign skill_line = '' %}
         {% for item in job.highlights %}
           {% assign skill_prefix = item | slice: 0, 7 %}
