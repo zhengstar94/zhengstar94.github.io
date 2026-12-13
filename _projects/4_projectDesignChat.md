@@ -2,7 +2,7 @@
 toc:
     sidebar: left
 layout: post
-title: Design Chat
+title: Chat
 pretty_table: true
 tabs: true
 mermaid:

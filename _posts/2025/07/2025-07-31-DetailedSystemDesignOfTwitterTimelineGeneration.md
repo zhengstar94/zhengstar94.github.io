@@ -259,3 +259,7 @@ return merged;
 ## 7. Summary
 
 Home timeline generation is a core challenge in social platform system design. Adopting a hybrid fan-out + caching + async decoupling + monitoring/degradation architecture balances high concurrency, low latency, and high availability, handling celebrity effects and sudden hotspots while ensuring smooth experiences for most users. Engineering implementations must focus on batching, async, sharding, cache consistency, and degradation strategies to avoid common misconceptions and pitfalls.
+
+## Related
+
+- [Twitter — System Design Case Study](/projects/2_project/)

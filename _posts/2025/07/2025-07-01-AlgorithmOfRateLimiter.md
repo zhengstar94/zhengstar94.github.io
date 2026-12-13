@@ -515,3 +515,7 @@ for (int i = 0; i < 15; i++) {
     - Test under high concurrency to validate rate-limiting effectiveness.
     - Monitor request rates and adjust parameters dynamically.
 
+## Related
+
+- [Rate Limiter — System Design Case Study](/projects/1_1_project/)
+

@@ -2,7 +2,7 @@
 toc:
     sidebar: left
 layout: post
-title: Design Twitter
+title: Twitter
 pretty_table: true
 mermaid:
     enabled: true
@@ -759,3 +759,9 @@ graph TD
     G --> K["Elasticsearch"]
     L["Kafka"] --> E & F & G
 ```
+
+## Related
+
+- [Detailed System Design of Twitter Timeline Generation](/blog/2025/DetailedSystemDesignOfTwitterTimelineGeneration/)
+- [Twitter Database Read/Write and Sharding System Design](/blog/2025/TwitterDatabaseReadAndWriteAndShardingSystemDesignDetailedGuide/)
+- [Twitter Notification and Real-Time Push System Design](/blog/2025/TwitterNotificationAndReal-TimePushSystemDesignDetailedGuide/)

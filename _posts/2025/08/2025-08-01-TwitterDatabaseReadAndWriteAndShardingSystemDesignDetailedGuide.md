@@ -231,3 +231,7 @@ public List<Tweet> queryTweetsByUser(long userId, long sinceTime) {
 ## 7. Summary
 
 Twitter database read/write and sharding are key to handling massive data. Through sharding by tweet ID hash + read/write separation + asynchronous replication architecture, balanced load, low latency, and high availability can be achieved. Engineering focuses on sharding routing (Vitess), consistency management (QUORUM/ONE), and monitoring degradation to avoid hotspots and fault risks. In practice, combine with caching (e.g., Redis) and message queues (e.g., Kafka) to support overall system scaling.
+
+## Related
+
+- [Twitter — System Design Case Study](/projects/2_project/)

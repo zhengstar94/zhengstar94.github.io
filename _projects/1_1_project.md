@@ -651,3 +651,7 @@ This document outlines the design of a production-grade, distributed rate limite
 
 This design provides a comprehensive framework that balances performance, cost, availability, and maintainability, making it adaptable to a wide range of business scenarios, from high-concurrency internet applications to high-precision financial systems.
 
+## Related
+
+- [Algorithm of Rate Limiter](/blog/2025/AlgorithmOfRateLimiter/) — Detailed comparison and Java implementations of the five core rate-limiting algorithms.
+

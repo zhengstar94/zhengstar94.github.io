@@ -2,7 +2,7 @@
 toc:
     sidebar: left
 layout: post
-title: Design TicketMaster
+title: TicketMaster
 pretty_table: true
 tabs: true
 mermaid:
