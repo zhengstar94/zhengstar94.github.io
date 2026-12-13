@@ -1,6 +1,6 @@
 ---
 toc:
-  beginning: true
+  sidebar: left
 giscus_comments: true
 layout: post
 title: "Redis实现分布式锁与Redisson"

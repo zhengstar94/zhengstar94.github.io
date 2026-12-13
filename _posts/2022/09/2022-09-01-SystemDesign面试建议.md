@@ -1,17 +1,20 @@
 ---
 toc:
-  beginning: true
+  sidebar: left
 giscus_comments: true
 layout: post
 title: "System Design面试建议"
 date: "2022-09-01"
 categories: 
   - "Notes"
+references:
+  - author: "Sicheng in Germany"
+    title: "How to Do System Design Interview"
+    url: "https://sichengingermay.com/how-to-do-system-design-interview/"
 ---
 
 # System Design面试建议
 
-[文章来源](https://sichengingermay.com/how-to-do-system-design-interview/)
 
 最近有些朋友在找工作，不少人倒在 System Design 这一轮上。我作为面试者和面试官都参加过 System Design 的面试活动，就写篇博客聊一下我觉得 SD 面试有用的 tips。
 
