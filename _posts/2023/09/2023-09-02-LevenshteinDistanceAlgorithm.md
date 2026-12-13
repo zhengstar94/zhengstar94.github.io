@@ -9,7 +9,6 @@ categories:
   - "Algorithms"
 ---
 
-# Levenshtein Distance Algorithm
 
 Levenshtein Distance, also known as edit distance, is used to measure the difference between two strings. By taking the minimum number of steps to convert one string to another, this step number represents the "distance" between the two strings. Specifically, steps can be inserting a new character, deleting an existing character, or replacing a character.
 

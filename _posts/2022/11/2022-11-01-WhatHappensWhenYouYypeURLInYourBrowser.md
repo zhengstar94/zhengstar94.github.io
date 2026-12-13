@@ -9,7 +9,6 @@ categories:
   - "System Design"
 ---
 
-# What happens when you type URL in your browser
 
 ## 1. User Inputs URL: www.google.com
 

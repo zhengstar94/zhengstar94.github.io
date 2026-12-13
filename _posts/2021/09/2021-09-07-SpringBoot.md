@@ -11,7 +11,6 @@ lang: zh
 ---
 
 
-# Spring boot
 
 ## 问题
 1. 简单介绍一下 Spring?有啥缺点?

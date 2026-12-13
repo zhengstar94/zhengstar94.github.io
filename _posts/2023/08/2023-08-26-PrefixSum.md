@@ -11,7 +11,6 @@ categories:
 
 
 
-# Prefix Sum
 
 ## Conception
 

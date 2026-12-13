@@ -9,7 +9,6 @@ categories:
   - "System Design"
 ---
 
-# Designing a Tiny URL
 
 ## 1. What is Tiny URL?
 

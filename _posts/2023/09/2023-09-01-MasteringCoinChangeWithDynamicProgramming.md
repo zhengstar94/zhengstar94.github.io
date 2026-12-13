@@ -9,7 +9,6 @@ categories:
   - "Algorithms"
 ---
 
-# Mastering Coin Change with Dynamic Programming
 
 
 

@@ -9,9 +9,9 @@ categories:
   - "Backend"
 ---
 
-# 1. Windows集群
+## 1. Windows集群
 
-## 部署集群
+### 部署集群
 1.创建elasticsearch-cluster文件夹，在内部复制三个elasticsearch服务
    {% include figure.liquid loading="eager" path="assets/img/2021/11/image-9eaba4fba80649b9bd94065cb732cdfb.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 2.修改集群文件目录中每个节点的 ```config/elasticsearch.yml``` 配置文件
@@ -98,14 +98,14 @@ http.cors.enabled: true
 http.cors.allow-origin: "*"
 ```
 
-## 启动集群
+### 启动集群
 1.启动前先删除每个节点中的 data 目录中所有内容（如果存在）
    {% include figure.liquid loading="eager" path="assets/img/2021/11/image-0739aa0e074548cda220affc6e3e44d4.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 2.分别双击执行 bin/elasticsearch.bat, 启动节点服务器，启动后，会自动加入指定名称的集群
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-983536d47da24321a04e6c21b631da71.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-## 测试集群
+### 测试集群
 1.使用 Postman 测试，查看集群状态
 - node-1001 节点：http://127.0.0.1:1001/_cluster/health
 
@@ -132,12 +132,12 @@ http.cors.allow-origin: "*"
 
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-7658f57a801c4f1a99927e8c0097c95f.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-# 2. Linux 单机
-## 软件下载
+## 2. Linux 单机
+### 软件下载
 - [软件下载地址](https://www.elastic.co/cn/downloads/past-releases/elasticsearch-7-8-0)
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-a2bf3649e7434536971b11d5d09929f1.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-## 软件安装
+### 软件安装
 1.解压软件，将下载的软件解压缩
 
 ```bash
@@ -227,19 +227,19 @@ systemctl enable firewalld.service #打开放货抢永久性生效，重启后�
 systemctl disable firewalld.service #关闭防火墙，永久性生效，重启后不会复原
 ```
 
-## 测试软件
+### 测试软件
 - 浏览器中输入地址：http://linux1:9200/
   {% include figure.liquid loading="eager" path="assets/img/2021/11/image-e6f758310595468e974792308293fda9.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
-# 3. Linux集群
+## 3. Linux集群
 
-## 软件下载
+### 软件下载
 - [软件下载地址](https://www.elastic.co/cn/downloads/past-releases/elasticsearch-7-8-0)
 
 {% include figure.liquid loading="eager" path="assets/img/2021/11/image-764cc3f0088c45d68a57252eec6fdb12.png" class="img-fluid rounded z-depth-1" zoomable=true width="70%"%}
 
 
-## 软件安装
+### 软件安装
 
 1.解压软件，将下载的软件解压缩
 
