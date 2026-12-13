@@ -100,7 +100,7 @@ public class Singleton {
 }
 ```
 
-```uniqueInstance = new Singleton()```分为3个步骤
+`uniqueInstance = new Singleton()`分为3个步骤
 1. 为uniqueInstance分配内存空间
 2. 初始化uniqueInstance
 3. 将uniqueInstance指向分配的内存地址
