@@ -11,6 +11,7 @@ references:
   - author: "Sicheng in Germany"
     title: "How to Do System Design Interview"
     url: "https://sichengingermay.com/how-to-do-system-design-interview/"
+published: false
 ---
 
 
