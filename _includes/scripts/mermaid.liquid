@@ -14,42 +14,118 @@
     ></script>
   {% endif %}
   <script>
-    let mermaidTheme = determineComputedTheme();
+    (function () {
+      let mermaidRenderGen = 0;
+      const DIAGRAM_TIMEOUT_MS = 8000;
 
-    /* Create mermaid diagram as another node and hide the code block, appending the mermaid node after it
-       this is done to enable retrieving the code again when changing theme between light/dark */
-    document.addEventListener('readystatechange', () => {
-      if (document.readyState === 'complete') {
-        document.querySelectorAll('pre>code.language-mermaid').forEach((elem) => {
-          const svgCode = elem.textContent;
-          const backup = elem.parentElement;
-          backup.classList.add('unloaded');
-          /* create mermaid node */
-          let mermaid = document.createElement('pre');
-          mermaid.classList.add('mermaid');
-          const text = document.createTextNode(svgCode);
-          mermaid.appendChild(text);
-          backup.after(mermaid);
+      function attachZoom(svgNode) {
+        if (typeof d3 === 'undefined' || !svgNode) return;
+        const svg = d3.select(svgNode);
+        if (svg.attr('data-zoom-bound') === 'true') return;
+        svg.attr('data-zoom-bound', 'true');
+        svg.html('<g>' + svg.html() + '</g>');
+        const inner = svg.select('g');
+        const zoom = d3.zoom().on('zoom', function (event) {
+          inner.attr('transform', event.transform);
         });
-
-        mermaid.initialize({ theme: mermaidTheme === 'dark' ? 'dark' : 'neutral' });
-
-        /* Zoomable mermaid diagrams */
-        if (typeof d3 !== 'undefined') {
-          window.addEventListener('load', function () {
-            var svgs = d3.selectAll('.mermaid svg');
-            svgs.each(function () {
-              var svg = d3.select(this);
-              svg.html('<g>' + svg.html() + '</g>');
-              var inner = svg.select('g');
-              var zoom = d3.zoom().on('zoom', function (event) {
-                inner.attr('transform', event.transform);
-              });
-              svg.call(zoom);
-            });
-          });
-        }
+        svg.call(zoom);
       }
-    });
+
+      function revealFallback(backup, mermaidEl) {
+        if (mermaidEl && mermaidEl.parentNode) mermaidEl.remove();
+        backup.classList.remove('unloaded');
+        backup.classList.add('mermaid-fallback');
+      }
+
+      window.renderMermaidDiagrams = async function (theme) {
+        const gen = ++mermaidRenderGen;
+        const codeNodes = Array.from(document.querySelectorAll('pre > code.language-mermaid'));
+        if (codeNodes.length === 0) return;
+
+        // If CDN failed or mermaid script was blocked, restore raw source immediately
+        if (typeof mermaid === 'undefined') {
+          codeNodes.forEach((code) => {
+            const backup = code.parentElement;
+            const next = backup.nextElementSibling;
+            revealFallback(backup, next && next.classList.contains('mermaid') ? next : null);
+          });
+          return;
+        }
+
+        const isDark = theme === 'dark';
+        const mermaidConfig = {
+          startOnLoad: false,
+          theme: isDark ? 'dark' : 'neutral',
+          sequence: { wrap: true },
+        };
+        if (!isDark) {
+          mermaidConfig.themeVariables = {
+            noteBkgColor: '#f4f1ea',
+            noteTextColor: '#34312d',
+            noteBorderColor: '#cfc8bc',
+          };
+        }
+        mermaid.initialize(mermaidConfig);
+
+        for (const code of codeNodes) {
+          if (gen !== mermaidRenderGen) return;
+
+          const backup = code.parentElement;
+          const svgCode = code.textContent;
+          const prevMermaid = backup.nextElementSibling;
+          if (prevMermaid && prevMermaid.classList.contains('mermaid')) {
+            prevMermaid.remove();
+          }
+
+          backup.classList.remove('unloaded', 'mermaid-fallback');
+
+          const mermaidEl = document.createElement('pre');
+          mermaidEl.className = 'mermaid mermaid-rendering';
+          mermaidEl.textContent = svgCode;
+          backup.after(mermaidEl);
+
+          let timedOut = false;
+          const timer = setTimeout(() => {
+            if (gen !== mermaidRenderGen) return;
+            timedOut = true;
+            revealFallback(backup, mermaidEl);
+          }, DIAGRAM_TIMEOUT_MS);
+
+          try {
+            await mermaid.run({ nodes: [mermaidEl] });
+            clearTimeout(timer);
+            if (timedOut || gen !== mermaidRenderGen) {
+              mermaidEl.remove();
+              continue;
+            }
+            const svgNode = mermaidEl.querySelector('svg');
+            if (!svgNode) {
+              revealFallback(backup, mermaidEl);
+              continue;
+            }
+            backup.classList.add('unloaded');
+            mermaidEl.classList.remove('mermaid-rendering');
+            attachZoom(svgNode);
+          } catch (err) {
+            clearTimeout(timer);
+            if (timedOut || gen !== mermaidRenderGen) {
+              mermaidEl.remove();
+              continue;
+            }
+            revealFallback(backup, mermaidEl);
+          }
+        }
+      };
+
+      function startMermaid() {
+        window.renderMermaidDiagrams(determineComputedTheme());
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startMermaid);
+      } else {
+        startMermaid();
+      }
+    })();
   </script>
 {% endif %}

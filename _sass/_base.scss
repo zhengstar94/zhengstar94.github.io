@@ -2506,6 +2506,36 @@ nav[data-toggle="toc"] {
   display: none !important;
 }
 
+// Progressive-enhancement placeholder while Mermaid renders (JS-only; raw code stays visible if JS is disabled or falls back)
+html.mermaid-js pre:has(> code.language-mermaid):not(.mermaid-fallback):not(.unloaded) {
+  position: relative;
+  min-height: 4.5rem;
+  max-height: 4.5rem;
+  overflow: hidden;
+
+  > code.language-mermaid {
+    visibility: hidden;
+  }
+
+  &::after {
+    content: "Loading diagram…";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--global-text-color-light);
+    font-family: $font-family-sans;
+    font-size: 0.875rem;
+  }
+}
+
+pre.mermaid.mermaid-rendering {
+  position: absolute;
+  left: -9999px;
+  visibility: hidden;
+}
+
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
   z-index: 999;
